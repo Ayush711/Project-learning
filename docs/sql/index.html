@@ -1,0 +1,2938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DRE (Data Reliability Engineer) SQL Preparation Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        header h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        nav {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        nav h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .nav-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 10px;
+        }
+
+        .nav-links a {
+            background: #f0f4ff;
+            padding: 10px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            color: #667eea;
+            transition: all 0.3s;
+            border-left: 4px solid #667eea;
+        }
+
+        .nav-links a:hover {
+            background: #667eea;
+            color: white;
+            transform: translateX(5px);
+        }
+
+        section {
+            background: white;
+            padding: 30px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #764ba2;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        h4 {
+            color: #667eea;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        .concept-box {
+            background: #f8f9ff;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .concept-box strong {
+            color: #667eea;
+        }
+
+        .reason-box {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .reason-box strong {
+            color: #856404;
+        }
+
+        .example-box {
+            background: #f0f4ff;
+            border: 1px solid #667eea;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .real-world-box {
+            background: #e8f5e9;
+            border-left: 5px solid #4caf50;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .real-world-box strong {
+            color: #2e7d32;
+        }
+
+        code {
+            background: #f5f5f5;
+            color: #000000;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+        }
+
+        pre {
+            background: #ffffff;
+            color: #000000;
+            padding: 20px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 15px 0;
+            border-left: 5px solid #667eea;
+        }
+
+        pre code {
+            background: none;
+            padding: 0;
+            color: #000000;
+        }
+
+        .keyword { color: #000000; }
+        .string { color: #000000; }
+        .number { color: #000000; }
+        .function { color: #000000; }
+        .comment { color: #000000; font-style: italic; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        table thead {
+            background: #667eea;
+            color: white;
+        }
+
+        table th, table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        table tbody tr:hover {
+            background: #f5f5f5;
+        }
+
+        .comparison-table {
+            margin-top: 20px;
+        }
+
+        .tip-box {
+            background: #d1ecf1;
+            border-left: 5px solid #0c5460;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .tip-box strong {
+            color: #0c5460;
+        }
+
+        .warning-box {
+            background: #f8d7da;
+            border-left: 5px solid #721c24;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .warning-box strong {
+            color: #721c24;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            header h1 {
+                font-size: 1.8em;
+            }
+        }
+
+        .interview-tips {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+
+        .interview-tips h4 {
+            color: white;
+            margin-top: 0;
+        }
+
+        .interview-tips ul {
+            margin-left: 20px;
+        }
+
+        .interview-tips li {
+            margin: 8px 0;
+        }
+
+        .quick-ref {
+            background: #fff9e6;
+            border-left: 5px solid #ff9800;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: white;
+            margin-top: 40px;
+        }
+
+        .diagram {
+            background: white;
+            padding: 20px;
+            border: 2px solid #667eea;
+            border-radius: 5px;
+            margin: 20px 0;
+            text-align: center;
+            font-family: monospace;
+            overflow-x: auto;
+        }
+
+        .highlight {
+            background: #ffeb3b;
+            padding: 2px 4px;
+            border-radius: 2px;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #667eea;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            width: 50px;
+            height: 50px;
+            line-height: 30px;
+        }
+
+        .back-to-top:hover {
+            background: #764ba2;
+        }
+
+        .formula {
+            background: #fff9c4;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            font-family: monospace;
+            border-left: 4px solid #fbc02d;
+        }
+
+        .performance-badge {
+            display: inline-block;
+            background: #4caf50;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin: 0 5px;
+        }
+
+        .performance-badge.slow {
+            background: #f44336;
+        }
+
+        .performance-badge.medium {
+            background: #ff9800;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.95em;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        table thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: bold;
+        }
+
+        table th {
+            padding: 12px 15px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+
+        table td {
+            padding: 10px 15px;
+            border: 1px solid #e0e0e0;
+        }
+
+        table tbody tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        table tbody tr:hover {
+            background: #f0f4ff;
+            transition: background 0.2s;
+        }
+
+        .example-box table td:first-child,
+        .example-box table th:first-child {
+            background: rgba(102, 126, 234, 0.05);
+        }
+
+        .keyword {
+            color: #000000;
+            font-weight: bold;
+        }
+
+        .function {
+            color: #000000;
+            font-weight: bold;
+        }
+
+        .string {
+            color: #000000;
+        }
+
+        .comment {
+            color: #000000;
+            font-style: italic;
+        }
+
+        pre {
+            background: #f6f8fa;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+
+        code {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9em;
+            color: #333;
+        }
+
+        .tip-box {
+            background: #e3f2fd;
+            border-left: 5px solid #2196f3;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .tip-box ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        .tip-box li {
+            margin: 8px 0;
+            color: #1565c0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>🚀 DRE (Data Reliability Engineer) SQL Mastery</h1>
+            <p>Complete Guide to SQL Fundamentals, Advanced Concepts, and Real-World Scenarios</p>
+            <p style="color: #999; font-size: 0.95em; margin-top: 10px;">Master SQL for Data Reliability interviews with practical examples and in-depth explanations</p>
+        </header>
+
+        <!-- Navigation -->
+        <nav>
+            <h3>📑 Quick Navigation</h3>
+            <div class="nav-links">
+                <a href="#sample-data">📊 Sample Data & Results</a>
+                <a href="#fundamentals">Fundamentals</a>
+                <a href="#joins">Joins</a>
+                <a href="#aggregations">Aggregations</a>
+                <a href="#advanced">Advanced Concepts</a>
+                <a href="#indexing">Indexing</a>
+                <a href="#transactions">Transactions</a>
+                <a href="#data-quality">Data Quality</a>
+                <a href="#performance">Performance</a>
+                <a href="#interview-qa">Interview Q&A</a>
+                <a href="#top-25-questions">🎯 Top 25 Questions</a>
+            </div>
+        </nav>
+
+        <!-- Sample Database Section -->
+        <section id="sample-data">
+            <h2>🗄️ Sample Database & Query Results</h2>
+            <p><strong>Use this sample data throughout the guide to understand how queries work in practice. Every concept below uses these tables.</strong></p>
+
+            <h3>Sample Tables & Data</h3>
+            
+            <div class="example-box">
+                <h4>Table 1: departments</h4>
+                <pre><code><span class="keyword">CREATE TABLE</span> departments (
+    department_id INT PRIMARY KEY,
+    department_name VARCHAR(50),
+    manager_id INT,
+    budget DECIMAL(12,2)
+);</code></pre>
+                <strong>Sample Data:</strong>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>department_id</th>
+                            <th>department_name</th>
+                            <th>manager_id</th>
+                            <th>budget</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Sales</td>
+                            <td>101</td>
+                            <td>150000.00</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Engineering</td>
+                            <td>102</td>
+                            <td>300000.00</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>Marketing</td>
+                            <td>103</td>
+                            <td>100000.00</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>HR</td>
+                            <td>104</td>
+                            <td>80000.00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="example-box">
+                <h4>Table 2: employees</h4>
+                <pre><code><span class="keyword">CREATE TABLE</span> employees (
+    employee_id INT PRIMARY KEY,
+    name VARCHAR(100),
+    email VARCHAR(100),
+    salary DECIMAL(10,2),
+    department_id INT,
+    hire_date DATE,
+    <span class="keyword">FOREIGN KEY</span> (department_id) <span class="keyword">REFERENCES</span> departments(department_id)
+);</code></pre>
+                <strong>Sample Data:</strong>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>employee_id</th>
+                            <th>name</th>
+                            <th>email</th>
+                            <th>salary</th>
+                            <th>department_id</th>
+                            <th>hire_date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>101</td>
+                            <td>Alice Johnson</td>
+                            <td>alice@company.com</td>
+                            <td>85000.00</td>
+                            <td>1</td>
+                            <td>2023-01-15</td>
+                        </tr>
+                        <tr>
+                            <td>102</td>
+                            <td>Bob Smith</td>
+                            <td>bob@company.com</td>
+                            <td>95000.00</td>
+                            <td>2</td>
+                            <td>2022-03-20</td>
+                        </tr>
+                        <tr>
+                            <td>103</td>
+                            <td>Carol Davis</td>
+                            <td>carol@company.com</td>
+                            <td>75000.00</td>
+                            <td>1</td>
+                            <td>2023-06-10</td>
+                        </tr>
+                        <tr>
+                            <td>104</td>
+                            <td>David Lee</td>
+                            <td>NULL</td>
+                            <td>65000.00</td>
+                            <td>3</td>
+                            <td>2024-01-05</td>
+                        </tr>
+                        <tr>
+                            <td>105</td>
+                            <td>Emma Wilson</td>
+                            <td>emma@company.com</td>
+                            <td>88000.00</td>
+                            <td>2</td>
+                            <td>2021-11-12</td>
+                        </tr>
+                        <tr>
+                            <td>106</td>
+                            <td>Frank Brown</td>
+                            <td>frank@company.com</td>
+                            <td>72000.00</td>
+                            <td>1</td>
+                            <td>2023-08-22</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="example-box">
+                <h4>Table 3: orders</h4>
+                <pre><code><span class="keyword">CREATE TABLE</span> orders (
+    order_id INT PRIMARY KEY,
+    employee_id INT,
+    order_date DATE,
+    amount DECIMAL(10,2),
+    status VARCHAR(20),
+    <span class="keyword">FOREIGN KEY</span> (employee_id) <span class="keyword">REFERENCES</span> employees(employee_id)
+);</code></pre>
+                <strong>Sample Data:</strong>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>order_id</th>
+                            <th>employee_id</th>
+                            <th>order_date</th>
+                            <th>amount</th>
+                            <th>status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1001</td>
+                            <td>101</td>
+                            <td>2024-01-10</td>
+                            <td>5000.00</td>
+                            <td>Completed</td>
+                        </tr>
+                        <tr>
+                            <td>1002</td>
+                            <td>102</td>
+                            <td>2024-01-12</td>
+                            <td>7500.00</td>
+                            <td>Completed</td>
+                        </tr>
+                        <tr>
+                            <td>1003</td>
+                            <td>101</td>
+                            <td>2024-01-15</td>
+                            <td>3000.00</td>
+                            <td>Pending</td>
+                        </tr>
+                        <tr>
+                            <td>1004</td>
+                            <td>103</td>
+                            <td>2024-01-18</td>
+                            <td>4500.00</td>
+                            <td>Completed</td>
+                        </tr>
+                        <tr>
+                            <td>1005</td>
+                            <td>105</td>
+                            <td>2024-01-20</td>
+                            <td>6000.00</td>
+                            <td>Completed</td>
+                        </tr>
+                        <tr>
+                            <td>1006</td>
+                            <td>101</td>
+                            <td>2024-01-22</td>
+                            <td>5000.00</td>
+                            <td>Completed</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Query Results Examples by Concept</h3>
+
+            <div class="example-box">
+                <h4>📌 SELECT - Basic Query Result</h4>
+                <pre><code><span class="keyword">SELECT</span> name, email, salary <span class="keyword">FROM</span> employees;</code></pre>
+                <strong>Result:</strong>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>name</th>
+                            <th>email</th>
+                            <th>salary</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Alice Johnson</td>
+                            <td>alice@company.com</td>
+                            <td>85000.00</td>
+                        </tr>
+                        <tr>
+                            <td>Bob Smith</td>
+                            <td>bob@company.com</td>
+                            <td>95000.00</td>
+                        </tr>
+                        <tr>
+                            <td>Carol Davis</td>
+                            <td>carol@company.com</td>
+                            <td>75000.00</td>
+                        </tr>
+                        <tr>
+                            <td>David Lee</td>
+                            <td>NULL</td>
+                            <td>65000.00</td>
+                        </tr>
+                        <tr>
+                            <td>Emma Wilson</td>
+                            <td>emma@company.com</td>
+                            <td>88000.00</td>
+                        </tr>
+                        <tr>
+                            <td>Frank Brown</td>
+                            <td>frank@company.com</td>
+                            <td>72000.00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="example-box">
+                <h4>📌 WHERE - Filter Query Result</h4>
+                <pre><code><span class="keyword">SELECT</span> name, salary, department_id 
+<span class="keyword">FROM</span> employees 
+<span class="keyword">WHERE</span> salary > 80000;</code></pre>
+                <strong>Result: Only employees earning more than 80k</strong>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>name</th>
+                            <th>salary</th>
+                            <th>department_id</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Alice Johnson</td>
+                            <td>85000.00</td>
+                            <td>1</td>
+                        </tr>
+                        <tr>
+                            <td>Bob Smith</td>
+                            <td>95000.00</td>
+                            <td>2</td>
+                        </tr>
+                        <tr>
+                            <td>Emma Wilson</td>
+                            <td>88000.00</td>
+                            <td>2</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="example-box">
+                <h4>📌 ORDER BY - Sorted Query Result</h4>
+                <pre><code><span class="keyword">SELECT</span> name, salary <span class="keyword">FROM</span> employees 
+<span class="keyword">ORDER BY</span> salary <span class="keyword">DESC</span>;</code></pre>
+                <strong>Result: Employees sorted by salary (highest first)</strong>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>name</th>
+                            <th>salary</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Bob Smith</td>
+                            <td>95000.00</td>
+                        </tr>
+                        <tr>
+                            <td>Emma Wilson</td>
+                            <td>88000.00</td>
+                        </tr>
+                        <tr>
+                            <td>Alice Johnson</td>
+                            <td>85000.00</td>
+                        </tr>
+                        <tr>
+                            <td>Carol Davis</td>
+                            <td>75000.00</td>
+                        </tr>
+                        <tr>
+                            <td>Frank Brown</td>
+                            <td>72000.00</td>
+                        </tr>
+                        <tr>
+                            <td>David Lee</td>
+                            <td>65000.00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="example-box">
+                <h4>📌 GROUP BY - Aggregation Result</h4>
+                <pre><code><span class="keyword">SELECT</span> 
+    department_id,
+    <span class="function">COUNT</span>(*) employee_count,
+    <span class="function">AVG</span>(salary) avg_salary,
+    <span class="function">MAX</span>(salary) max_salary
+<span class="keyword">FROM</span> employees
+<span class="keyword">GROUP BY</span> department_id;</code></pre>
+                <strong>Result: Summary by department</strong>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>department_id</th>
+                            <th>employee_count</th>
+                            <th>avg_salary</th>
+                            <th>max_salary</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>3</td>
+                            <td>77333.33</td>
+                            <td>85000.00</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>2</td>
+                            <td>91500.00</td>
+                            <td>95000.00</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>1</td>
+                            <td>75000.00</td>
+                            <td>75000.00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="example-box">
+                <h4>🔗 INNER JOIN - Only Matching Records</h4>
+                <pre><code><span class="keyword">SELECT</span> 
+    e.name,
+    d.department_name,
+    e.salary
+<span class="keyword">FROM</span> employees e
+<span class="keyword">INNER JOIN</span> departments d 
+    <span class="keyword">ON</span> e.department_id = d.department_id;</code></pre>
+                <strong>Result: Employees with their department names (only if department exists)</strong>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>name</th>
+                            <th>department_name</th>
+                            <th>salary</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Alice Johnson</td>
+                            <td>Sales</td>
+                            <td>85000.00</td>
+                        </tr>
+                        <tr>
+                            <td>Bob Smith</td>
+                            <td>Engineering</td>
+                            <td>95000.00</td>
+                        </tr>
+                        <tr>
+                            <td>Carol Davis</td>
+                            <td>Sales</td>
+                            <td>75000.00</td>
+                        </tr>
+                        <tr>
+                            <td>David Lee</td>
+                            <td>Marketing</td>
+                            <td>65000.00</td>
+                        </tr>
+                        <tr>
+                            <td>Emma Wilson</td>
+                            <td>Engineering</td>
+                            <td>88000.00</td>
+                        </tr>
+                        <tr>
+                            <td>Frank Brown</td>
+                            <td>Sales</td>
+                            <td>72000.00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="example-box">
+                <h4>🔗 LEFT JOIN - Find Missing Data</h4>
+                <pre><code><span class="keyword">SELECT</span> 
+    e.name,
+    d.department_name,
+    <span class="keyword">CASE WHEN</span> d.department_id <span class="keyword">IS NULL THEN</span> <span class="string\">'ORPHANED'</span> 
+         <span class=\"keyword\">ELSE</span> <span class=\"string\">'OK'</span> <span class=\"keyword\">END</span> status
+<span class=\"keyword\">FROM</span> employees e
+<span class=\"keyword\">LEFT JOIN</span> departments d 
+    <span class=\"keyword\">ON</span> e.department_id = d.department_id;</code></pre>
+                <strong>Result: All employees (shows NULL if no matching department)</strong>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>name</th>
+                            <th>department_name</th>
+                            <th>status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Alice Johnson</td>
+                            <td>Sales</td>
+                            <td>OK</td>
+                        </tr>
+                        <tr>
+                            <td>Bob Smith</td>
+                            <td>Engineering</td>
+                            <td>OK</td>
+                        </tr>
+                        <tr>
+                            <td>Carol Davis</td>
+                            <td>Sales</td>
+                            <td>OK</td>
+                        </tr>
+                        <tr>
+                            <td>David Lee</td>
+                            <td>Marketing</td>
+                            <td>OK</td>
+                        </tr>
+                        <tr>
+                            <td>Emma Wilson</td>
+                            <td>Engineering</td>
+                            <td>OK</td>
+                        </tr>
+                        <tr>
+                            <td>Frank Brown</td>
+                            <td>Sales</td>
+                            <td>OK</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="example-box">
+                <h4>📊 Data Quality Checks - Find Issues</h4>
+                <pre><code><span class="comment\">-- Check for NULL emails</span>
+<span class=\"keyword\">SELECT</span> 
+    <span class=\"string\">'NULL_EMAIL_CHECK'</span> check_type,
+    <span class=\"function\">COUNT</span>(*) total_records,
+    <span class=\"function\">COUNT</span>(email) records_with_email,
+    <span class=\"function\">COUNT</span>(*) - <span class=\"function\">COUNT</span>(email) missing_emails,
+    <span class=\"function\">ROUND</span>(100.0 * (<span class=\"function\">COUNT</span>(*) - <span class=\"function\">COUNT</span>(email)) / <span class=\"function\">COUNT</span>(*), 2) missing_pct
+<span class=\"keyword\">FROM</span> employees;</code></pre>
+                <strong>Result: Data quality report shows 1 missing email (16.67%)</strong>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>check_type</th>
+                            <th>total_records</th>
+                            <th>records_with_email</th>
+                            <th>missing_emails</th>
+                            <th>missing_pct</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>NULL_EMAIL_CHECK</td>
+                            <td>6</td>
+                            <td>5</td>
+                            <td>1</td>
+                            <td>16.67</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="example-box">
+                <h4>📊 Window Functions - Ranking with Detail</h4>
+                <pre><code><span class=\"keyword\">SELECT</span> 
+    name,
+    salary,
+    department_id,
+    <span class=\"function\">RANK</span>() <span class=\"keyword\">OVER</span> (<span class=\"keyword\">PARTITION BY</span> department_id <span class=\"keyword\">ORDER BY</span> salary <span class=\"keyword\">DESC</span>) rank_in_dept,
+    <span class=\"function\">AVG</span>(salary) <span class=\"keyword\">OVER</span> (<span class=\"keyword\">PARTITION BY</span> department_id) dept_avg
+<span class=\"keyword\">FROM</span> employees;</code></pre>
+                <strong>Result: Each employee with their rank and department average (keeps all rows!)</strong>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>name</th>
+                            <th>salary</th>
+                            <th>department_id</th>
+                            <th>rank_in_dept</th>
+                            <th>dept_avg</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Alice Johnson</td>
+                            <td>85000.00</td>
+                            <td>1</td>
+                            <td>1</td>
+                            <td>77333.33</td>
+                        </tr>
+                        <tr>
+                            <td>Frank Brown</td>
+                            <td>72000.00</td>
+                            <td>1</td>
+                            <td>2</td>
+                            <td>77333.33</td>
+                        </tr>
+                        <tr>
+                            <td>Carol Davis</td>
+                            <td>75000.00</td>
+                            <td>1</td>
+                            <td>3</td>
+                            <td>77333.33</td>
+                        </tr>
+                        <tr>
+                            <td>Bob Smith</td>
+                            <td>95000.00</td>
+                            <td>2</td>
+                            <td>1</td>
+                            <td>91500.00</td>
+                        </tr>
+                        <tr>
+                            <td>Emma Wilson</td>
+                            <td>88000.00</td>
+                            <td>2</td>
+                            <td>2</td>
+                            <td>91500.00</td>
+                        </tr>
+                        <tr>
+                            <td>David Lee</td>
+                            <td>65000.00</td>
+                            <td>3</td>
+                            <td>1</td>
+                            <td>75000.00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="example-box">
+                <h4>💼 Real-World Example: Finding Sales Performance with Data Quality Check</h4>
+                <pre><code><span class=\"keyword\">WITH</span> sales_summary <span class=\"keyword\">AS</span> (
+    <span class=\"keyword\">SELECT</span> 
+        e.employee_id,
+        e.name,
+        e.email,
+        d.department_name,
+        <span class=\"function\">COUNT</span>(o.order_id) total_orders,
+        <span class=\"function\">SUM</span>(o.amount) total_revenue,
+        <span class=\"function\">AVG</span>(o.amount) avg_order_value
+    <span class=\"keyword\">FROM</span> employees e
+    <span class=\"keyword\">LEFT JOIN</span> orders o <span class=\"keyword\">ON</span> e.employee_id = o.employee_id
+    <span class=\"keyword\">LEFT JOIN</span> departments d <span class=\"keyword\">ON</span> e.department_id = d.department_id
+    <span class=\"keyword\">GROUP BY</span> e.employee_id, e.name, e.email, d.department_name
+)
+<span class=\"keyword\">SELECT</span> *
+<span class=\"keyword\">FROM</span> sales_summary
+<span class=\"keyword\">ORDER BY</span> total_revenue <span class=\"keyword\">DESC</span>;</code></pre>
+                <strong>Result: Sales performance by employee (finds who generates revenue + missing emails!)</strong>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>employee_id</th>
+                            <th>name</th>
+                            <th>email</th>
+                            <th>department_name</th>
+                            <th>total_orders</th>
+                            <th>total_revenue</th>
+                            <th>avg_order_value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>101</td>
+                            <td>Alice Johnson</td>
+                            <td>alice@company.com</td>
+                            <td>Sales</td>
+                            <td>3</td>
+                            <td>13000.00</td>
+                            <td>4333.33</td>
+                        </tr>
+                        <tr>
+                            <td>105</td>
+                            <td>Emma Wilson</td>
+                            <td>emma@company.com</td>
+                            <td>Engineering</td>
+                            <td>1</td>
+                            <td>6000.00</td>
+                            <td>6000.00</td>
+                        </tr>
+                        <tr>
+                            <td>102</td>
+                            <td>Bob Smith</td>
+                            <td>bob@company.com</td>
+                            <td>Engineering</td>
+                            <td>1</td>
+                            <td>7500.00</td>
+                            <td>7500.00</td>
+                        </tr>
+                        <tr>
+                            <td>103</td>
+                            <td>Carol Davis</td>
+                            <td>carol@company.com</td>
+                            <td>Sales</td>
+                            <td>1</td>
+                            <td>4500.00</td>
+                            <td>4500.00</td>
+                        </tr>
+                        <tr>
+                            <td>106</td>
+                            <td>Frank Brown</td>
+                            <td>frank@company.com</td>
+                            <td>Sales</td>
+                            <td>0</td>
+                            <td>NULL</td>
+                            <td>NULL</td>
+                        </tr>
+                        <tr>
+                            <td>104</td>
+                            <td>David Lee</td>
+                            <td>NULL</td>
+                            <td>Marketing</td>
+                            <td>0</td>
+                            <td>NULL</td>
+                            <td>NULL</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <strong>🔍 Insights:</strong> Alice is top performer (3 orders, 13k revenue), David Lee missing email (data quality issue), Frank has no orders (data freshness issue)
+            </div>
+
+            <div class="tip-box">
+                <strong>💡 How to Use This Section:</strong>
+                <ul>
+                    <li>Copy these sample tables into your local database</li>
+                    <li>Run each query to see actual results</li>
+                    <li>Modify WHERE conditions and see how results change</li>
+                    <li>Practice combining queries (try your own JOINs)</li>
+                    <li>Use this data for interview practice - interviewers love real examples</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Section 1: Fundamentals -->
+        <section id="fundamentals">
+            <h2>📌 SQL Fundamentals</h2>
+
+            <h3>1.1 SELECT Statement - The Foundation</h3>
+            <div class="concept-box">
+                <strong>What is SELECT?</strong> The SELECT statement retrieves data from one or more tables. It's the most basic and frequently used SQL command for reading data.
+            </div>
+
+            <div class="reason-box">
+                <strong>💡 Why Use SELECT?</strong>
+                <p><strong>Core Purpose:</strong> SELECT is your primary tool for data retrieval - it reads data WITHOUT modifying the database. This is critical because:</p>
+                <ul>
+                    <li><strong>Safe Data Exploration:</strong> Read-only operations never risk corrupting data, making them safe for analysis</li>
+                    <li><strong>Fetch Specific Columns:</strong> Instead of loading entire tables (wasteful), select only columns you need (efficient)</li>
+                    <li><strong>Perform Calculations:</strong> Add derived columns (salary * 12 = monthly cost) directly in queries without storing extra data</li>
+                    <li><strong>Combine Multiple Tables:</strong> JOINs let you merge related data from different tables into one result</li>
+                    <li><strong>Filter & Sort:</strong> WHERE and ORDER BY narrow results to exactly what you need, reducing data transfer and processing time</li>
+                </ul>
+                <p><strong>Why This Matters for DREs:</strong> As a data reliability engineer, SELECT queries are your diagnostic tool. You use them to validate data quality, monitor freshness, and investigate issues without risk.</p>
+            </div>
+
+            <div class="example-box">
+                <strong>Basic Example:</strong>
+                <pre><code><span class="keyword">SELECT</span> column1, column2, column3 
+<span class="keyword">FROM</span> table_name;</code></pre>
+            </div>
+
+            <div class="real-world-box">
+                <strong>🌍 Real-World Scenario:</strong> A retail company wants to see employee names and salaries to create a compensation report.
+                <pre><code><span class="keyword">SELECT</span> 
+    first_name <span class="keyword">AS</span> <span class="string">'Employee Name'</span>,
+    salary <span class="keyword">AS</span> <span class="string">'Annual Salary'</span>,
+    salary * 12 <span class="keyword">AS</span> <span class="string">'Monthly Cost'</span>
+<span class="keyword">FROM</span> employees;</code></pre>
+                <strong>Output:</strong> Shows employee names, salaries, and calculated monthly costs for budget planning.
+            </div>
+
+            <h3>1.2 WHERE Clause - Filtering Data</h3>
+            <div class="concept-box">
+                <strong>What is WHERE?</strong> The WHERE clause filters rows based on specific conditions, returning only the data that matches your criteria.
+            </div>
+
+            <div class="reason-box">
+                <strong>💡 Why Use WHERE?</strong>
+                <p><strong>Core Purpose:</strong> WHERE filters rows at the SOURCE before retrieving them to your application. This is fundamentally different from filtering in application code:</p>
+                <ul>
+                    <li><strong>Reduce Data Retrieval:</strong> Database filters 1 million rows down to 100 relevant ones BEFORE transferring. Without WHERE, you'd transfer all 1M rows then filter in code (wasteful)</li>
+                    <li><strong>Massive Performance Impact:</strong> Database indexes work on WHERE conditions. If you filter in code, indexes are useless. Query: 100ms (index + filter at source). No WHERE: 5000ms (full table scan)</li>
+                    <li><strong>Enable Business Logic:</strong> WHERE expresses business rules in SQL (only active employees, only 2024 data, only positive amounts). Database validates data quality at query time</li>
+                    <li><strong>Cost Savings:</strong> Less network bandwidth, less server memory used, faster query execution = lower cloud bills</li>
+                </ul>
+                <p><strong>Query Logic:</strong> Database evaluates WHERE conditions BEFORE aggregation or ordering, so it shapes the entire result set from the start.</p>
+            </div>
+
+            <div class="grid-2">
+                <div class="example-box">
+                    <strong>Simple WHERE:</strong>
+                    <pre><code><span class="keyword">SELECT</span> * 
+<span class="keyword">FROM</span> employees 
+<span class="keyword">WHERE</span> salary > 50000;</code></pre>
+                    <p><strong>Result:</strong> Only employees earning more than $50,000</p>
+                </div>
+
+                <div class="example-box">
+                    <strong>Multiple Conditions (AND/OR):</strong>
+                    <pre><code><span class="keyword">SELECT</span> * 
+<span class="keyword">FROM</span> employees 
+<span class="keyword">WHERE</span> salary > 50000 
+  <span class="keyword">AND</span> department_id = 5;</code></pre>
+                    <p><strong>Result:</strong> High earners in department 5 only</p>
+                </div>
+            </div>
+
+            <div class="real-world-box">
+                <strong>🌍 Real-World Scenario:</strong> A DRE needs to identify data quality issues - finding NULL email addresses that should have values.
+                <pre><code><span class="keyword">SELECT</span> employee_id, name, email 
+<span class="keyword">FROM</span> employees 
+<span class="keyword">WHERE</span> email <span class="keyword">IS NULL</span>;</code></pre>
+                <strong>Why this matters:</strong> Email is often required for communication. NULL values here indicate data quality problems that need investigation.
+            </div>
+
+            <h3>1.3 GROUP BY - Aggregating Data</h3>
+            <div class="concept-box">
+                <strong>What is GROUP BY?</strong> GROUP BY groups rows that have the same values and collapses them into single rows with aggregate functions.
+            </div>
+
+            <div class="reason-box">
+                <strong>💡 Why Use GROUP BY?</strong>
+                <p><strong>Core Purpose:</strong> GROUP BY collapses multiple rows into single summary rows, enabling aggregation analysis. Think of it as "buckets" where all matching values go in the same bucket, then calculations run on each bucket:</p>
+                <ul>
+                    <li><strong>Summarization:</strong> Instead of 10,000 individual sales records, GROUP BY department gives you 5 rows (one per dept) with totals. Essential for reports/dashboards</li>
+                    <li><strong>Pattern Detection:</strong> GROUP BY helps find trends (which department has highest avg salary), duplicates (how many customers have multiple orders), and anomalies (departments with zero employees)</li>
+                    <li><strong>Data Quality Checks:</strong> GROUP BY reveals issues: duplicate emails (COUNT > 1), missing data (GROUP BY is_active shows which values exist), uneven distribution</li>
+                    <li><strong>Reduces Output Volume:</strong> 1 million transaction rows grouped by date becomes 365 rows. Much easier to analyze and visualize</li>
+                </ul>
+                <p><strong>Query Logic:</strong> Rows are GROUPED BY department_id, then COUNT(*) and AVG(salary) calculate WITHIN each group. Non-aggregated columns MUST be in GROUP BY clause.</p>
+            </div>
+
+            <div class="example-box">
+                <strong>Basic GROUP BY:</strong>
+                <pre><code><span class="keyword">SELECT</span> 
+    department_id,
+    <span class="function">COUNT</span>(*) <span class="keyword">AS</span> employee_count,
+    <span class="function">AVG</span>(salary) <span class="keyword">AS</span> avg_salary
+<span class="keyword">FROM</span> employees
+<span class="keyword">GROUP BY</span> department_id;</code></pre>
+                <strong>Output:</strong> Each department with its employee count and average salary
+            </div>
+
+            <div class="real-world-box">
+                <strong>🌍 Real-World Scenario:</strong> A data platform detects data freshness issues by checking when data was last updated.
+                <pre><code><span class="keyword">SELECT</span> 
+    table_name,
+    <span class="function">MAX</span>(last_updated) <span class="keyword">AS</span> latest_update,
+    <span class="function">DATEDIFF</span>(<span class="keyword">HOUR</span>, <span class="function">MAX</span>(last_updated), <span class="function">GETDATE</span>()) <span class="keyword">AS</span> hours_since_update
+<span class="keyword">FROM</span> table_metadata
+<span class="keyword">GROUP BY</span> table_name
+<span class="keyword">HAVING</span> <span class="function">DATEDIFF</span>(<span class="keyword">HOUR</span>, <span class="function">MAX</span>(last_updated), <span class="function">GETDATE</span>()) > 24;</code></pre>
+                <strong>Why this matters:</strong> DREs monitor data freshness. Tables not updated in 24 hours need investigation.
+            </div>
+
+            <h3>1.4 ORDER BY - Sorting Results</h3>
+            <div class="concept-box">
+                <strong>What is ORDER BY?</strong> ORDER BY sorts query results in ascending (default) or descending order.
+            </div>
+
+            <div class="reason-box">
+                <strong>💡 Why Use ORDER BY?</strong>
+                <p><strong>Core Purpose:</strong> ORDER BY sorts results to present data in meaningful sequence, making patterns immediately visible. This matters because human brains spot patterns in sorted data:</p>
+                <ul>
+                    <li><strong>Identify Top/Bottom Items:</strong> ORDER BY salary DESC shows highest earners first. Quickly spot outliers (CEO earning $500k while others earn $50k indicates pay gap)</li>
+                    <li><strong>Chronological Analysis:</strong> ORDER BY date ASC shows trends over time. Identify when issues started (sudden quality drop on March 15th)</li>
+                    <li><strong>Ranking & Percentiles:</strong> Sorted data enables mental ranking: "Top 10 products" = first 10 rows. "Bottom 20%" = last 20% of sorted results</li>
+                    <li><strong>Report Readability:</strong> Business users expect reports sorted by importance, date, or alphabetically. Sorted output is professional, unsorted looks broken</li>
+                </ul>
+                <p><strong>Query Logic:</strong> ORDER BY runs LAST, after filtering (WHERE), grouping (GROUP BY), and aggregation. This means you sort the FINAL result set, not intermediate data.</p>
+            </div>
+
+            <div class="grid-2">
+                <div class="example-box">
+                    <strong>Ascending (Default):</strong>
+                    <pre><code><span class="keyword">SELECT</span> * 
+<span class="keyword">FROM</span> employees 
+<span class="keyword">ORDER BY</span> salary <span class="keyword">ASC</span>;</code></pre>
+                    <p>Lowest salaries first</p>
+                </div>
+
+                <div class="example-box">
+                    <strong>Descending:</strong>
+                    <pre><code><span class="keyword">SELECT</span> * 
+<span class="keyword">FROM</span> employees 
+<span class="keyword">ORDER BY</span> salary <span class="keyword">DESC</span>;</code></pre>
+                    <p>Highest salaries first</p>
+                </div>
+            </div>
+
+            <div class="tip-box">
+                <strong>💡 Interview Tip:</strong> When asked "find the top 5 customers by revenue," always use ORDER BY DESC LIMIT 5. This shows you understand query optimization.
+            </div>
+        </section>
+
+        <!-- Section 2: Joins -->
+        <section id="joins">
+            <h2>🔗 SQL Joins - Combining Tables</h2>
+
+            <div class="concept-box">
+                <strong>What are Joins?</strong> Joins combine rows from two or more tables based on related columns (usually foreign keys). They're essential for relational databases.
+            </div>
+
+            <h3>2.1 INNER JOIN - Only Matching Records</h3>
+            <div class="reason-box">
+                <strong>💡 Why Use INNER JOIN?</strong>
+                <p><strong>Core Purpose:</strong> INNER JOIN returns only rows where BOTH tables have matching data. This is your "safe" join because it guarantees referential integrity in results:</p>
+                <ul>
+                    <li><strong>Complete Records:</strong> INNER JOIN ensures every customer in results has matching orders, and every order has matching customer data. No incomplete/broken records</li>
+                    <li><strong>Data Quality Validation:</strong> If INNER JOIN returns 950 customers but database has 1000, then 50 customers have ORPHANED records (no orders). This signals data quality issues needing investigation</li>
+                    <li><strong>Accurate Reporting:</strong> Sales reports using INNER JOIN show TRUE revenue (only from customers with orders). If you used LEFT JOIN accidentally, unordered customers would inflate row count</li>
+                    <li><strong>Performance:</strong> INNER JOIN is often faster than LEFT JOIN because database knows it can skip NULL handling optimization</li>
+                </ul>
+                <p><strong>Query Logic Breakdown:</strong> Database matches ON e.department_id = d.department_id. Only employees AND departments with BOTH values present appear in results. Unmatched rows are discarded.</p>
+            </div>
+
+            <div class="example-box">
+                <strong>INNER JOIN Example:</strong>
+                <pre><code><span class="keyword">SELECT</span> 
+    e.employee_id,
+    e.name,
+    d.department_name
+<span class="keyword">FROM</span> employees e
+<span class="keyword">INNER JOIN</span> departments d
+    <span class="keyword">ON</span> e.department_id = d.department_id;</code></pre>
+            </div>
+
+            <div class="real-world-box">
+                <strong>🌍 Real-World Scenario:</strong> Create a sales report with customer names and their orders.
+                <pre><code><span class="keyword">SELECT</span> 
+    c.customer_name,
+    o.order_id,
+    o.order_date,
+    o.amount
+<span class="keyword">FROM</span> customers c
+<span class="keyword">INNER JOIN</span> orders o 
+    <span class="keyword">ON</span> c.customer_id = o.customer_id;</code></pre>
+                <strong>Result:</strong> Only customers who have placed orders appear in results.
+            </div>
+
+            <h3>2.2 LEFT JOIN - All from Left + Matches from Right</h3>
+            <div class="reason-box">
+                <strong>💡 Why Use LEFT JOIN?</strong>
+                <p><strong>Core Purpose:</strong> LEFT JOIN keeps ALL rows from the left table and adds matching data from right table (NULL if no match). This is your "detective" join for finding missing data:</p>
+                <ul>
+                    <li><strong>Find Missing Matches:</strong> LEFT JOIN shows which customers have ZERO orders (right table is NULL). INNER JOIN would hide these customers completely. As DRE, you NEED to know they exist</li>
+                    <li><strong>Data Quality Investigation:</strong> Orphaned records (customers with no orders, users with no activity) represent data quality issues or incomplete data loads. LEFT JOIN makes them visible via IS NULL check</li>
+                    <li><strong>Complete Dataset for Analysis:</strong> LEFT JOIN shows the FULL picture: customers with orders AND customers without orders. You count, measure gaps, calculate churn vs active users</li>
+                    <li><strong>Referential Integrity Checks:</strong> If LEFT JOIN returns more rows than INNER JOIN, you've found unmatched records. This triggers investigation: Are they orphaned? Is foreign key missing? Is data load incomplete?</li>
+                </ul>
+                <p><strong>Query Logic Breakdown:</strong> Database keeps ALL customers, then TRIES to match orders. For customers with NO orders, order columns = NULL. You use WHERE o.customer_id IS NULL to find these unmatched rows.</p>
+            </div>
+
+            <div class="example-box">
+                <strong>LEFT JOIN Example:</strong>
+                <pre><code><span class="keyword">SELECT</span> 
+    c.customer_name,
+    o.order_id,
+    <span class="keyword">CASE WHEN</span> o.order_id <span class="keyword">IS NULL THEN</span> <span class="string">'No Orders'</span> 
+         <span class="keyword">ELSE</span> <span class="string">'Has Orders'</span> 
+    <span class="keyword">END</span> <span class="keyword">AS</span> status
+<span class="keyword">FROM</span> customers c
+<span class="keyword">LEFT JOIN</span> orders o 
+    <span class="keyword">ON</span> c.customer_id = o.customer_id;</code></pre>
+            </div>
+
+            <div class="real-world-box">
+                <strong>🌍 Real-World Scenario (Data Quality Check):</strong> A DRE needs to find customers in the database who have never placed an order.
+                <pre><code><span class="keyword">SELECT</span> 
+    c.customer_id,
+    c.customer_name,
+    c.created_date
+<span class="keyword">FROM</span> customers c
+<span class="keyword">LEFT JOIN</span> orders o 
+    <span class="keyword">ON</span> c.customer_id = o.customer_id
+<span class="keyword">WHERE</span> o.customer_id <span class="keyword">IS NULL</span>;</code></pre>
+                <strong>Why this matters:</strong> Finding records with no matches helps identify data quality issues or incomplete data loads.
+            </div>
+
+            <h3>2.3 FULL OUTER JOIN - All from Both Tables</h3>
+            <div class="reason-box">
+                <strong>💡 Why Use FULL OUTER JOIN?</strong>
+                <p><strong>Core Purpose:</strong> FULL OUTER JOIN keeps ALL rows from BOTH tables. If no match exists, both sides show NULL. This is your "reconciliation" join for comparing entire datasets:</p>
+                <ul>
+                    <li><strong>Complete Reconciliation:</strong> When migrating data between systems (old database → data warehouse), FULL OUTER JOIN shows: records only in source (migration failed?), records only in target (extra data added?), records in both (migrated correctly)</li>
+                    <li><strong>Find Sync Issues:</strong> Source has 1000 orders, target has 1005 orders. FULL OUTER JOIN reveals: 1000 match perfectly, 0 only in source, 5 only in target. Those 5 need investigation: are they duplicates? Corrupted migrations?</li>
+                    <li><strong>Data Quality Auditing:</strong> DREs use FULL OUTER JOIN to verify data integrity across system boundaries. Any NULL on either side is a red flag requiring investigation</li>
+                    <li><strong>Discrepancy Detection:</strong> Differences between source and target indicate: pipeline bugs, data corruption, incomplete migrations, unauthorized changes</li>
+                </ul>
+                <p><strong>Query Logic Breakdown:</strong> Database returns ALL rows from source AND target. COALESCE(s.order_id, t.order_id) gets order_id from either side (they should match). CASE statement categorizes each row's status for easy investigation.</p>
+            </div>
+
+            <div class="real-world-box">
+                <strong>🌍 Real-World Scenario (Data Migration):</strong> Comparing source database with target data warehouse to ensure all data migrated correctly.
+                <pre><code><span class="keyword">SELECT</span> 
+    <span class="function">COALESCE</span>(s.order_id, t.order_id) <span class="keyword">AS</span> order_id,
+    s.order_date <span class="keyword">AS</span> source_date,
+    t.order_date <span class="keyword">AS</span> target_date,
+    <span class="keyword">CASE WHEN</span> s.order_id <span class="keyword">IS NULL THEN</span> <span class="string">'Missing in Source'</span>
+         <span class="keyword">WHEN</span> t.order_id <span class="keyword">IS NULL THEN</span> <span class="string">'Missing in Target'</span>
+         <span class="keyword">ELSE</span> <span class="string">'Match'</span>
+    <span class="keyword">END</span> <span class="keyword">AS</span> status
+<span class="keyword">FROM</span> source.orders s
+<span class="keyword">FULL OUTER JOIN</span> target.orders t 
+    <span class="keyword">ON</span> s.order_id = t.order_id;</code></pre>
+                <strong>Why this matters:</strong> DREs use this to validate data consistency between systems.
+            </div>
+
+            <div class="interview-tips">
+                <h4>🎯 Interview Tips on Joins:</h4>
+                <ul>
+                    <li>Always mention the difference between INNER and LEFT JOIN</li>
+                    <li>Explain when to use each join type with real-world examples</li>
+                    <li>Know how to identify unmatched records using IS NULL</li>
+                    <li>Be ready to draw join diagrams if asked</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Section 3: Aggregations -->
+        <section id="aggregations">
+            <h2>📊 Aggregation Functions</h2>
+
+            <div class="concept-box">
+                <strong>What are Aggregate Functions?</strong> Functions that perform calculations on sets of rows and return a single result (COUNT, SUM, AVG, MIN, MAX).
+            </div>
+
+            <h3>3.1 COUNT - Counting Rows</h3>
+            <div class="reason-box">
+                <strong>💡 Why Use COUNT?</strong>
+                <p><strong>Core Purpose:</strong> COUNT is your fundamental data quality metric - it reveals completeness, duplicates, and cardinality (uniqueness) in your data:</p>
+                <ul>
+                    <li><strong>COUNT(*):</strong> Total rows including NULLs. Use to know dataset size and detect unexpected shrinkage (data load failed? Only 9,500 rows instead of 10,000?)</li>
+                    <li><strong>COUNT(column):</strong> Counts only NON-NULL values. Compare COUNT(*) vs COUNT(email): if different, you have NULL emails (data quality issue). Calculate: COUNT(*) - COUNT(email) = missing emails</li>
+                    <li><strong>COUNT(DISTINCT column):</strong> Unique values. 10,000 customers but only 8,000 DISTINCT customer_ids means 2,000 duplicate records. This breaks joins, inflates metrics, causes errors</li>
+                    <li><strong>Completeness Metric:</strong> DREs calculate: (COUNT(column) / COUNT(*)) * 100 = % completeness. Less than 99%? Data quality alert needed</li>
+                </ul>
+                <p><strong>Query Logic:</strong> COUNT(*) - COUNT(email) = rows missing email field. This single calculation reveals data quality issues instantly. Email is required for communication; even 1% missing is a problem.</p>
+            </div>
+
+            <div class="example-box">
+                <strong>COUNT Variations:</strong>
+                <pre><code><span class="keyword">SELECT</span> 
+    <span class="function">COUNT</span>(*) <span class="keyword">AS</span> total_employees,
+    <span class="function">COUNT</span>(email) <span class="keyword">AS</span> employees_with_email,
+    <span class="function">COUNT</span>(*) - <span class="function">COUNT</span>(email) <span class="keyword">AS</span> missing_emails,
+    <span class="function">COUNT</span>(<span class="keyword">DISTINCT</span> department_id) <span class="keyword">AS</span> unique_departments
+<span class="keyword">FROM</span> employees;</code></pre>
+            </div>
+
+            <div class="real-world-box">
+                <strong>🌍 Real-World Scenario (Data Quality):</strong> Detecting data completeness issues.
+                <pre><code><span class="keyword">SELECT</span> 
+    <span class="function">COUNT</span>(*) <span class="keyword">AS</span> total_records,
+    <span class="function">COUNT</span>(phone_number) <span class="keyword">AS</span> complete_phone,
+    <span class="function">ROUND</span>(100.0 * <span class="function">COUNT</span>(phone_number) / <span class="function">COUNT</span>(*), 2) <span class="keyword">AS</span> completeness_percent
+<span class="keyword">FROM</span> customers;</code></pre>
+                <strong>Output Example:</strong> If 95% have phone numbers, 5% completeness issue needs investigation.
+            </div>
+
+            <h3>3.2 SUM & AVG - Numerical Analysis</h3>
+            <div class="reason-box">
+                <strong>💡 Why Use SUM & AVG?</strong>
+                <p><strong>Core Purpose:</strong> SUM and AVG transform individual transactions into business metrics. Executives don't care about individual sales; they need totals and trends:</p>
+                <ul>
+                    <li><strong>SUM for Financial Reporting:</strong> SUM(salary) by department = total payroll per department. Sum(revenue) by month = monthly revenue for P&L statements. If SUM drops 20% month-over-month, finance needs to investigate immediately</li>
+                    <li><strong>AVG for Benchmarking:</strong> AVG(salary) by department = market comparison. If Marketing avg salary is $10k lower than Engineering, that's a hiring problem. AVG(order_value) = customer purchasing power; if down 15%, customers are spending less</li>
+                    <li><strong>MIN/MAX for Range Analysis:</strong> Salary range: MIN=30k, AVG=60k, MAX=120k reveals pay equity issues. If MIN=30k but industry standard is 50k, you're underpaying. If MAX=120k but AVG=60k, you have outlier executives</li>
+                    <li><strong>Anomaly Detection:</strong> If AVG order value jumps from $50 to $500 overnight, something broke (price display bug? Fraud?). Aggregation functions make anomalies obvious</li>
+                </ul>
+                <p><strong>Query Logic:</strong> SUM(salary) adds all salaries in each department. AVG(salary) divides total by count. MIN/MAX find boundaries. These run on GROUPED data, not individual rows.</p>
+            </div>
+
+            <div class="example-box">
+                <strong>SUM & AVG Example:</strong>
+                <pre><code><span class="keyword">SELECT</span> 
+    department_id,
+    <span class="function">COUNT</span>(*) <span class="keyword">AS</span> emp_count,
+    <span class="function">SUM</span>(salary) <span class="keyword">AS</span> total_salary,
+    <span class="function">AVG</span>(salary) <span class="keyword">AS</span> avg_salary,
+    <span class="function">MIN</span>(salary) <span class="keyword">AS</span> min_salary,
+    <span class="function">MAX</span>(salary) <span class="keyword">AS</span> max_salary
+<span class="keyword">FROM</span> employees
+<span class="keyword">GROUP BY</span> department_id;</code></pre>
+            </div>
+
+            <div class="warning-box">
+                <strong>⚠️ Important:</strong> When using aggregate functions, remember:
+                <ul>
+                    <li>All columns not in aggregation must be in GROUP BY</li>
+                    <li>Aggregate functions ignore NULL values</li>
+                    <li>Use HAVING to filter groups (not WHERE)</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Section 4: Advanced Concepts -->
+        <section id="advanced">
+            <h2>🚀 Advanced SQL Concepts</h2>
+
+            <h3>4.1 Window Functions - Calculate Without Collapsing</h3>
+            <div class="concept-box">
+                <strong>What are Window Functions?</strong> Functions that perform calculations across a set of rows (window) while maintaining individual row detail. Unlike GROUP BY, rows aren't collapsed.
+            </div>
+
+            <div class="reason-box">
+                <strong>💡 Why Use Window Functions?</strong>
+                <p><strong>Core Purpose:</strong> Window functions calculate aggregates WITHOUT collapsing rows. You see individual details AND aggregate summaries simultaneously. This is powerful for analytics:</p>
+                <ul>
+                    <li><strong>Running Totals:</strong> See cumulative sum up to each row. Running total $100, $350, $600... reveals sales momentum. Sudden spike or drop = anomaly to investigate</li>
+                    <li><strong>Ranking Within Groups:</strong> Each employee sees their rank within their department. Top earner in each dept is obvious. Identifies potential salary inequities or exceptional performers</li>
+                    <li><strong>Row Comparisons:</strong> LAG/LEAD access previous/next values. Calculate month-over-month growth, identify when values changed, measure trends. Without LAG/LEAD you'd need self-joins (slow)</li>
+                    <li><strong>Partition-Level Context:</strong> Each row shows both individual value AND department average. Instantly see who's above/below average. "Salary $80k, Dept Avg $60k" = you're a top earner in your dept</li>
+                    <li><strong>Performance vs Aggregation:</strong> GROUP BY destroys row detail. Window functions preserve it. One query gives 100 employee rows WITH department summaries. GROUP BY would give only 5 dept rows (losing employee detail)</li>
+                </ul>
+                <p><strong>Query Logic:</strong> OVER clause defines the window. PARTITION BY divides data into groups. ORDER BY sorts within each partition. Aggregates run separately for each window, not collapsing rows.</p>
+            </div>
+
+            <div class="example-box">
+                <strong>ROW_NUMBER() - Assign Sequential Numbers:</strong>
+                <pre><code><span class="keyword">SELECT</span> 
+    employee_id,
+    salary,
+    <span class="function">ROW_NUMBER</span>() <span class="keyword">OVER</span> (<span class="keyword">ORDER BY</span> salary <span class="keyword">DESC</span>) <span class="keyword">AS</span> salary_rank
+<span class="keyword">FROM</span> employees;</code></pre>
+                <strong>Output:</strong> Each employee gets unique rank (1, 2, 3, ...)
+            </div>
+
+            <div class="example-box">
+                <strong>RANK() vs DENSE_RANK() - Handle Ties:</strong>
+                <pre><code><span class="keyword">SELECT</span> 
+    employee_id,
+    salary,
+    <span class="function">RANK</span>() <span class="keyword">OVER</span> (<span class="keyword">ORDER BY</span> salary <span class="keyword">DESC</span>) <span class="keyword">AS</span> rank_with_gaps,
+    <span class="function">DENSE_RANK</span>() <span class="keyword">OVER</span> (<span class="keyword">ORDER BY</span> salary <span class="keyword">DESC</span>) <span class="keyword">AS</span> rank_no_gaps
+<span class="keyword">FROM</span> employees;</code></pre>
+                <strong>Key Difference:</strong>
+                <ul>
+                    <li>RANK: 1, 2, 2, 4 (skips numbers after ties)</li>
+                    <li>DENSE_RANK: 1, 2, 2, 3 (no gaps)</li>
+                </ul>
+            </div>
+
+            <div class="example-box">
+                <strong>LAG & LEAD - Access Previous/Next Row:</strong>
+                <pre><code><span class="keyword">SELECT</span> 
+    order_date,
+    amount,
+    <span class="function">LAG</span>(amount) <span class="keyword">OVER</span> (<span class="keyword">ORDER BY</span> order_date) <span class="keyword">AS</span> prev_amount,
+    <span class="function">LEAD</span>(amount) <span class="keyword">OVER</span> (<span class="keyword">ORDER BY</span> order_date) <span class="keyword">AS</span> next_amount,
+    amount - <span class="function">LAG</span>(amount) <span class="keyword">OVER</span> (<span class="keyword">ORDER BY</span> order_date) <span class="keyword">AS</span> amount_change
+<span class="keyword">FROM</span> orders
+<span class="keyword">ORDER BY</span> order_date;</code></pre>
+                <strong>Why useful:</strong> Calculate month-over-month growth, detect anomalies, identify trends
+            </div>
+
+            <div class="example-box">
+                <strong>PARTITION BY - Per-Group Window Functions:</strong>
+                <pre><code><span class="keyword">SELECT</span> 
+    employee_id,
+    department_id,
+    salary,
+    <span class="function">AVG</span>(salary) <span class="keyword">OVER</span> (<span class="keyword">PARTITION BY</span> department_id) <span class="keyword">AS</span> dept_avg_salary,
+    <span class="function">RANK</span>() <span class="keyword">OVER</span> (<span class="keyword">PARTITION BY</span> department_id <span class="keyword">ORDER BY</span> salary <span class="keyword">DESC</span>) <span class="keyword">AS</span> rank_in_dept
+<span class="keyword">FROM</span> employees;</code></pre>
+                <strong>Result:</strong> Each employee sees their department's average AND their rank within the department
+            </div>
+
+            <div class="real-world-box">
+                <strong>🌍 Real-World Scenario (Running Total):</strong> Track cumulative sales throughout the month.
+                <pre><code><span class="keyword">SELECT</span> 
+    sale_date,
+    amount,
+    <span class="function">SUM</span>(amount) <span class="keyword">OVER</span> (<span class="keyword">ORDER BY</span> sale_date) <span class="keyword">AS</span> running_total,
+    <span class="function">SUM</span>(amount) <span class="keyword">OVER</span> (
+        <span class="keyword">ORDER BY</span> sale_date 
+        <span class="keyword">ROWS BETWEEN</span> 6 <span class="keyword">PRECEDING</span> <span class="keyword">AND</span> <span class="keyword">CURRENT ROW</span>
+    ) <span class="keyword">AS</span> rolling_7day_total
+<span class="keyword">FROM</span> daily_sales
+<span class="keyword">ORDER BY</span> sale_date;</code></pre>
+                <strong>Why useful:</strong> Track progress, detect momentum changes, identify seasonal patterns
+            </div>
+
+            <h3>4.2 CTEs (Common Table Expressions) - Readable Queries</h3>
+            <div class="concept-box">
+                <strong>What is a CTE?</strong> A temporary result set you reference within another query, defined using WITH clause. Makes complex queries more readable.
+            </div>
+
+            <div class="reason-box">
+                <strong>💡 Why Use CTEs?</strong>
+                <p><strong>Core Purpose:</strong> CTEs make complex queries readable by breaking them into named, logical steps. Compare reading nested subqueries (confusing) vs CTEs with clear names (intuitive):</p>
+                <ul>
+                    <li><strong>Readability:</strong> "high_earners" CTE is instantly understandable. Nested SELECT with 5 parentheses is confusing. Your future self (or reviewer) will thank you</li>
+                    <li><strong>Reusability:</strong> Define high_earners ONCE, use it multiple times in main query. Without CTEs, you'd write same subquery twice (maintenance nightmare - change one, forget the other)</li>
+                    <li><strong>Debugging:</strong> Test each CTE independently. "Is high_earners producing correct data?" Run just that CTE. With nested queries, you can't test parts separately</li>
+                    <li><strong>Performance:</strong> Some databases optimize CTEs better than nested subqueries. CTE materializes intermediate results, potentially enabling index usage in final join</li>
+                    <li><strong>Recursive Queries:</strong> CTEs can reference themselves (org chart hierarchies, bill-of-materials). Impossible with regular subqueries</li>
+                </ul>
+                <p><strong>Query Logic:</strong> WITH clause defines CTEs first (these execute in order). Main query references CTEs like they're tables. Database processes top-down: high_earners, then dept_summary, then final SELECT.</p>
+            </div>
+
+            <div class="example-box">
+                <strong>CTE Example - Breaking Down Complex Logic:</strong>
+                <pre><code><span class="keyword">WITH</span> high_earners <span class="keyword">AS</span> (
+    <span class="keyword">SELECT</span> 
+        employee_id, 
+        salary
+    <span class="keyword">FROM</span> employees
+    <span class="keyword">WHERE</span> salary > 100000
+),
+dept_summary <span class="keyword">AS</span> (
+    <span class="keyword">SELECT</span> 
+        department_id,
+        <span class="function">AVG</span>(salary) <span class="keyword">AS</span> avg_dept_salary
+    <span class="keyword">FROM</span> employees
+    <span class="keyword">GROUP BY</span> department_id
+)
+<span class="keyword">SELECT</span> 
+    h.employee_id,
+    h.salary,
+    d.avg_dept_salary
+<span class="keyword">FROM</span> high_earners h
+<span class="keyword">JOIN</span> dept_summary d 
+    <span class="keyword">ON</span> h.department_id = d.department_id;</code></pre>
+            </div>
+
+            <div class="real-world-box">
+                <strong>🌍 Real-World Scenario (Data Quality):</strong> Multi-step data validation with CTEs.
+                <pre><code><span class="keyword">WITH</span> null_checks <span class="keyword">AS</span> (
+    <span class="keyword">SELECT</span> 
+        <span class="string">'NULL_CHECK'</span> <span class="keyword">AS</span> check_type,
+        <span class="function">COUNT</span>(*) - <span class="function">COUNT</span>(email) <span class="keyword">AS</span> null_count
+    <span class="keyword">FROM</span> customers
+),
+duplicate_checks <span class="keyword">AS</span> (
+    <span class="keyword">SELECT</span> 
+        <span class="string">'DUPLICATE_CHECK'</span> <span class="keyword">AS</span> check_type,
+        <span class="function">COUNT</span>(*) - <span class="function">COUNT</span>(<span class="keyword">DISTINCT</span> email) <span class="keyword">AS</span> null_count
+    <span class="keyword">FROM</span> customers
+)
+<span class="keyword">SELECT</span> * <span class="keyword">FROM</span> null_checks
+<span class="keyword">UNION ALL</span>
+<span class="keyword">SELECT</span> * <span class="keyword">FROM</span> duplicate_checks;</code></pre>
+                <strong>Why useful:</strong> DREs use CTEs to organize and document validation logic clearly.
+            </div>
+
+            <h3>4.3 Subqueries - Queries Within Queries</h3>
+            <div class="reason-box">
+                <strong>💡 Subqueries vs CTEs:</strong>
+                <ul>
+                    <li><strong>Subqueries:</strong> One-time use, nested directly, can be harder to read</li>
+                    <li><strong>CTEs:</strong> Reusable, defined upfront, more readable</li>
+                    <li>For interviews: Know both, prefer CTEs for complex logic</li>
+                </ul>
+            </div>
+
+            <div class="example-box">
+                <strong>Subquery in WHERE:</strong>
+                <pre><code><span class="keyword">SELECT</span> * 
+<span class="keyword">FROM</span> employees 
+<span class="keyword">WHERE</span> salary > (
+    <span class="keyword">SELECT</span> <span class="function">AVG</span>(salary) 
+    <span class="keyword">FROM</span> employees
+);</code></pre>
+                <strong>Result:</strong> Employees earning above average
+            </div>
+        </section>
+
+        <!-- Section 5: Indexing -->
+        <section id="indexing">
+            <h2>⚡ Indexing & Performance Tuning</h2>
+
+            <div class="concept-box">
+                <strong>What are Indexes?</strong> Database structures that speed up data retrieval by enabling faster lookups. Like a book's index - you look up the topic instead of reading every page.
+            </div>
+
+            <div class="reason-box">
+                <strong>💡 Why Use Indexes?</strong>
+                <p><strong>Core Purpose:</strong> Indexes are lookup tables that let databases find data instantly instead of scanning every row. Think of a book's index: you look up "database" instead of reading all 500 pages.</p>
+                <ul>
+                    <li><strong>Speed Multiplication:</strong> Query without index: 5000ms (scans 1M rows). Query WITH index on WHERE column: 50ms (jumps directly to matching rows). That's 100x faster. On large tables, difference is minutes vs seconds</li>
+                    <li><strong>WHERE Clause Performance:</strong> WHERE filters millions of rows. Without index, database reads EVERY row checking the condition. With index, database jumps to relevant rows immediately (called "seek" vs "scan")</li>
+                    <li><strong>JOIN Optimization:</strong> Joining 2 tables without indexes means comparing every customer to every order (1M * 1M = 1 trillion comparisons!). Indexes on join columns reduce this exponentially</li>
+                    <li><strong>Database Load Reduction:</strong> Slower queries use more CPU and memory. Indexes reduce resource consumption, allowing more queries to run in parallel. Better performance for entire system, not just one query</li>
+                    <li><strong>Cost Impact:</strong> Cloud databases charge per resource usage. Indexes reduce CPU time, memory, and network transfers. Properly indexed database might cost 10x less than unindexed database at same scale</li>
+                </ul>
+                <p><strong>Trade-off:</strong> Indexes SPEED UP reads but SLOW DOWN writes (INSERT/UPDATE/DELETE must update index too). Strategy: Index frequently-searched columns, avoid indexing frequently-updated columns. DREs monitor index usage to remove unused indexes that just slow down writes.</p>
+            </div>
+
+            <h3>5.1 Types of Indexes</h3>
+            <div class="example-box">
+                <strong>Clustered Index (One per table):</strong>
+                <pre><code><span class="comment">-- Physically orders the table by this column</span>
+<span class="keyword">CREATE CLUSTERED INDEX</span> IX_Employee_ID 
+<span class="keyword">ON</span> employees(employee_id);</code></pre>
+                <strong>Use for:</strong> Primary key, columns frequently used in range queries
+            </div>
+
+            <div class="example-box">
+                <strong>Non-Clustered Index (Many per table):</strong>
+                <pre><code><span class="comment">-- Pointer-based index, doesn't reorganize table</span>
+<span class="keyword">CREATE NONCLUSTERED INDEX</span> IX_Employee_Email 
+<span class="keyword">ON</span> employees(email);</code></pre>
+                <strong>Use for:</strong> Frequently searched columns, foreign keys
+            </div>
+
+            <h3>5.2 Index Best Practices</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Good Index Candidates</th>
+                        <th>Poor Index Candidates</th>
+                        <th>Reason</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Columns in WHERE clauses</td>
+                        <td>Boolean columns (low selectivity)</td>
+                        <td>Index works best with many unique values</td>
+                    </tr>
+                    <tr>
+                        <td>Columns in JOIN ON</td>
+                        <td>Frequently updated columns</td>
+                        <td>Updates require rebuilding index</td>
+                    </tr>
+                    <tr>
+                        <td>Columns in ORDER BY</td>
+                        <td>Columns in small tables</td>
+                        <td>Overhead costs more than benefit</td>
+                    </tr>
+                    <tr>
+                        <td>Large tables (millions of rows)</td>
+                        <td>Columns with many NULLs</td>
+                        <td>NULLs stored separately in index</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="real-world-box">
+                <strong>🌍 Real-World Scenario (Query Optimization):</strong> Identifying slow queries and optimizing with indexes.
+                <pre><code><span class="comment">-- SLOW: No index on order_date (full table scan)</span>
+<span class="keyword">SELECT</span> * <span class="keyword">FROM</span> orders 
+<span class="keyword">WHERE</span> order_date >= <span class="string">'2024-01-01'</span>;
+
+<span class="comment">-- SOLUTION: Create index</span>
+<span class="keyword">CREATE NONCLUSTERED INDEX</span> IX_Orders_Date 
+<span class="keyword">ON</span> orders(order_date);
+
+<span class="comment">-- Now query uses index seek (much faster!)</span></code></pre>
+            </div>
+
+            <h3>5.3 Query Optimization Techniques</h3>
+            <div class="warning-box">
+                <strong>⚠️ Common Mistakes:</strong>
+                <ul>
+                    <li>Using functions on indexed columns in WHERE (disables index)
+                        <pre><code><span class="keyword">WHERE</span> <span class="function">YEAR</span>(order_date) = 2024  <span class="comment">-- BAD: Index not used</span>
+<span class="keyword">WHERE</span> order_date >= <span class="string">'2024-01-01'</span>   <span class="comment">-- GOOD: Index used</span></code></pre>
+                    </li>
+                    <li>Using SELECT * (retrieves unnecessary columns)
+                        <pre><code><span class="keyword">SELECT</span> * <span class="keyword">FROM</span> employees  <span class="comment">-- BAD: Gets all columns</span>
+<span class="keyword">SELECT</span> id, name, email <span class="keyword">FROM</span> employees  <span class="comment">-- GOOD: Only needed columns</span></code></pre>
+                    </li>
+                    <li>Using IN with subqueries (slower than EXISTS)
+                        <pre><code><span class="keyword">WHERE</span> id <span class="keyword">IN</span> (<span class="keyword">SELECT</span> id <span class="keyword">FROM</span> table)  <span class="comment">-- SLOWER</span>
+<span class="keyword">WHERE</span> <span class="keyword">EXISTS</span> (<span class="keyword">SELECT</span> 1 <span class="keyword">FROM</span> table)  <span class="comment">-- FASTER</span></code></pre>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="performance-badge">FAST</div> Using indexes effectively <br>
+            <div class="performance-badge slow">SLOW</div> Full table scans without indexes
+        </section>
+
+        <!-- Section 6: Transactions -->
+        <section id="transactions">
+            <h2>🔒 Transactions & ACID Properties</h2>
+
+            <div class="concept-box">
+                <strong>What are Transactions?</strong> A transaction groups SQL statements as an atomic unit - either ALL statements execute successfully, or NONE execute (automatic rollback). This guarantees data integrity even when failures occur mid-operation.
+            </div>
+            <div class="reason-box">
+                <strong>💡 Why Use Transactions?</strong>
+                <ul>
+                    <li><strong>Prevent Partial Updates:</strong> Transfer money: debit account A (-$100), credit account B (+$100). If system crashes after debit but before credit, you've lost $100! Transaction ensures both succeed or both fail - money never disappears</li>
+                    <li><strong>Data Integrity:</strong> Without transactions, intermediate inconsistent states become visible. Other queries see half-updated records. Transactions hide intermediate states until completion</li>
+                    <li><strong>Business Logic Protection:</strong> Bulk insert 1000 records. If validation fails on record 500, transaction rolls back ALL 1000. Alternative: 500 records inserted, 500 not = corrupted partial data. Transaction prevents this nightmare</li>
+                    <li><strong>Concurrency Control:</strong> Multiple users accessing same data simultaneously. Transactions ensure one user's change doesn't partially conflict with another's (isolation property)</li>
+                </ul>
+            </div>
+
+            <h3>6.1 ACID Properties Explained - Why They Matter</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Property</th>
+                        <th>Meaning</th>
+                        <th>Why It Matters</th>
+                        <th>Example</th>
+                        <th>Cost of Failure</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Atomicity</strong></td>
+                        <td>All-or-nothing execution</td>
+                        <td>Prevents partial updates that leave data corrupted</td>
+                        <td>Transfer money: debit AND credit both succeed, or both fail. Never just debit</td>
+                        <td>Money disappears, audits fail, customer disputes</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Consistency</strong></td>
+                        <td>Database maintains valid state</td>
+                        <td>Guarantees constraints/rules always enforced</td>
+                        <td>Foreign keys enforced: can't create order for non-existent customer</td>
+                        <td>Orphaned records break reports, analytics fails</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Isolation</strong></td>
+                        <td>Concurrent transactions don't interfere</td>
+                        <td>One transaction's uncommitted changes hidden from others</td>
+                        <td>Transaction 1 transfers $100. Transaction 2 reads balance before commit sees OLD balance (protected)</td>
+                        <td>Double-counting, race conditions, dirty reads</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Durability</strong></td>
+                        <td>Committed data is permanent</td>
+                        <td>Once committed, data survives system crashes</td>
+                        <td>Commit transaction, then power outage. Data still there when server restarts</td>
+                        <td>Data loss, corrupted audit trail, customer data vanished</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="example-box">
+                <strong>Basic Transaction Structure - Query Explanation:</strong>
+                <pre><code><span class="keyword">BEGIN TRANSACTION</span>;  <span class="comment">-- Start atomic unit</span>
+    <span class="keyword">UPDATE</span> accounts <span class="keyword">SET</span> balance = balance - 100 
+    <span class="keyword">WHERE</span> account_id = 1;  <span class="comment">-- First statement</span>
+    
+    <span class="keyword">UPDATE</span> accounts <span class="keyword">SET</span> balance = balance + 100 
+    <span class="keyword">WHERE</span> account_id = 2;  <span class="comment">-- Second statement</span>
+<span class="keyword">COMMIT</span>;  <span class="comment">-- Both updates succeed as atomic unit</span>
+
+<span class="comment">-- If error occurs between UPDATE statements, use:</span>
+<span class="keyword">ROLLBACK</span>;  <span class="comment">-- Undo ALL changes (both UPDATEs reversed)</span></code></pre>
+                <strong>Why This Structure:</strong> If first UPDATE succeeds but second fails (account_id=2 doesn't exist), ROLLBACK reverses first UPDATE. Account 1 doesn't lose $100, Account 2 doesn't gain $100. Money is preserved.
+            </div>
+
+            <div class="real-world-box">
+                <strong>🌍 Real-World Scenario (Data Load with Error Handling):</strong> DRE loading new data with validation and automatic rollback on failure.
+                <pre><code><span class="keyword">BEGIN TRY</span>
+    <span class="keyword">BEGIN TRANSACTION</span>;  <span class="comment">-- Start atomic operation</span>
+    
+    <span class="keyword">INSERT INTO</span> warehouse.sales 
+    <span class="keyword">SELECT</span> * <span class="keyword">FROM</span> staging.sales
+    <span class="keyword">WHERE</span> order_date >= <span class="function">CAST</span>(<span class="function">GETDATE</span>() <span class="keyword">AS DATE</span>);
+    
+    <span class="comment">-- Validation check: ensure data was loaded</span>
+    <span class="keyword">IF</span> ((<span class="keyword">SELECT</span> <span class="function">COUNT</span>(*) <span class="keyword">FROM</span> staging.sales) = 0)
+        <span class="keyword">THROW</span> 50000, <span class="string\">'No data loaded - pipeline failure!'</span>, 1;
+    
+    <span class="keyword">COMMIT</span>;  <span class="comment">-- All INSERT successful, make permanent</span>
+<span class="keyword">END TRY</span>
+<span class="keyword">BEGIN CATCH</span>
+    <span class="keyword">ROLLBACK</span>;  <span class="comment">-- Validation failed, undo all INSERTs</span>
+    <span class="comment\">-- Log error for investigation</span>
+<span class="keyword">END CATCH</span>;</code></pre>
+                <strong>Why This Matters:</strong> If validation fails, ROLLBACK undoes INSERT. Prevents partial data loads that corrupt warehouse. Without transaction, partial load discovered later = wrong reports already published.
+            </div>
+
+            <h3>6.2 Isolation Levels - Balancing Consistency vs Performance</h3>
+            <div class="reason-box">
+                <strong>💡 Why Multiple Isolation Levels?</strong>
+                <ul>
+                    <li><strong>Consistency vs Speed Tradeoff:</strong> Highest isolation level = most consistent but slowest (locks everything). Lowest = fastest but risky (dirty reads). Different use cases need different levels</li>
+                    <li><strong>Read Uncommitted (Fastest, Riskiest):</strong> Reads uncommitted data ("dirty reads"). If transaction1 updates $100 then rolls back, transaction2 already read the $100. Acceptable for: approximate reports, non-critical dashboards</li>
+                    <li><strong>Read Committed (Default, Balanced):</strong> Reads only committed data, no dirty reads. But data can change between reads in same transaction ("phantom reads"). Best for: most production systems</li>
+                    <li><strong>Repeatable Read (Careful):</strong> Same query returns same results within transaction. But new rows can appear (phantom reads). For: financial reporting, data exports</li>
+                    <li><strong>Serializable (Safest, Slowest):</strong> Completely isolated, as if running sequentially. Transactions can't interfere at all. For: critical financial transactions, legal compliance</li>
+                </ul>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Isolation Level</th>
+                        <th>Dirty Reads</th>
+                        <th>Non-Repeatable</th>
+                        <th>Phantom Reads</th>
+                        <th>Performance</th>
+                        <th>Use Case</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Read Uncommitted</strong></td>
+                        <td>❌ Yes</td>
+                        <td>❌ Yes</td>
+                        <td>❌ Yes</td>
+                        <td>✅ Fastest</td>
+                        <td>Approximate reports, draft data ok</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Read Committed</strong></td>
+                        <td>✅ No</td>
+                        <td>❌ Yes</td>
+                        <td>❌ Yes</td>
+                        <td>✅ Good</td>
+                        <td>Most production systems (DEFAULT)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Repeatable Read</strong></td>
+                        <td>✅ No</td>
+                        <td>✅ No</td>
+                        <td>❌ Yes</td>
+                        <td>⚠️ Slower</td>
+                        <td>Critical reports, financial data</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Serializable</strong></td>
+                        <td>✅ No</td>
+                        <td>✅ No</td>
+                        <td>✅ No</td>
+                        <td>⚠️ Slowest</td>
+                        <td>Strictest requirements only</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Section 7: Data Quality -->
+        <section id="data-quality">
+            <h2>✅ Data Quality & Validation (DRE Core)</h2>
+
+            <div class="concept-box">
+                <strong>DRE's Primary Responsibility:</strong> Ensuring data flows reliably through systems. This means detecting and preventing data quality issues.
+            </div>
+
+            <h3>7.1 Data Quality Checks - Why DREs Run Them</h3>
+            <div class="concept-box">
+                <strong>DRE Philosophy:</strong> Data quality problems don't fix themselves. They compound. One NULL email creates reporting issues. 1000 duplicates create financial errors. DREs proactively detect these via SQL before they impact users.
+            </div>
+            <div class="reason-box">
+                <strong>💡 Why Run Data Quality Checks?</strong>
+                <ul>
+                    <li><strong>Early Detection:</strong> Find issues in staging/raw data BEFORE they propagate to production and user-facing reports. Fixing at source (90% cost reduction vs fixing after customer discovers)</li>
+                    <li><strong>Business Impact:</strong> NULL phone numbers = customers can't be contacted. Duplicate records = order counts wrong = revenue reported incorrectly. DREs prevent these nightmares</li>
+                    <li><strong>Trust in Data:</strong> If data quality is unknown, users don't trust dashboards. With DRE checks, you can confidently say: "This report is validated and complete"</li>
+                    <li><strong>Root Cause Investigation:</strong> Quality check shows 500 NULL emails. DRE investigates: Is this normal (expected by design)? New (something changed)? Sporadic (data source unstable)? Check triggers investigation</li>
+                </ul>
+            </div>
+
+            <h4>NULL Value Detection - Why This Matters:</h4>
+            <div class="example-box">
+                <pre><code><span class="keyword">SELECT</span> 
+    <span class="string">'NULL_CHECK'</span> <span class="keyword">AS</span> check_type,
+    <span class="function">COUNT</span>(*) - <span class="function">COUNT</span>(email) <span class="keyword">AS</span> null_count,
+    <span class="function">COUNT</span>(*) <span class="keyword">AS</span> total_rows,
+    <span class="function">ROUND</span>(100.0 * (<span class="function">COUNT</span>(*) - <span class="function">COUNT</span>(email)) / <span class="function">COUNT</span>(*), 2) <span class="keyword">AS</span> null_percentage
+<span class="keyword">FROM</span> customers;</code></pre>
+                <strong>Query Explanation:</strong>
+                <ul>
+                    <li>COUNT(*) = total rows in table (includes NULLs)</li>
+                    <li>COUNT(email) = rows with non-NULL emails (SQL ignores NULLs in COUNT)</li>
+                    <li>COUNT(*) - COUNT(email) = rows WITH NULL emails (missing data)</li>
+                    <li>Divide by COUNT(*) * 100 = percentage of data that's missing</li>
+                </ul>
+                <strong>Why Important:</strong> Email is required for communication. If 5% of emails are NULL, you can't contact 5% of customers. High NULL percentage = data collection problem, validation rules failing, or incomplete migration.
+            </div>
+
+            <h4>Duplicate Detection - Why This Matters:</h4>
+            <div class="example-box">
+                <pre><code><span class="keyword">SELECT</span> 
+    email,
+    <span class="function">COUNT</span>(*) <span class="keyword">AS</span> duplicate_count
+<span class="keyword">FROM</span> customers
+<span class="keyword">GROUP BY</span> email
+<span class="keyword">HAVING</span> <span class="function">COUNT</span>(*) > 1
+<span class="keyword">ORDER BY</span> duplicate_count <span class="keyword">DESC</span>;</code></pre>
+                <strong>Query Explanation:</strong>
+                <ul>
+                    <li>GROUP BY email = bucket all records by email address</li>
+                    <li>COUNT(*) = rows in each bucket. If COUNT > 1, that email appears multiple times = DUPLICATE</li>
+                    <li>HAVING COUNT(*) > 1 = filter to show ONLY duplicates (not single records)</li>
+                    <li>ORDER BY DESC = show most-duplicated emails first (if one email appears 50 times, urgent to investigate)</li>
+                </ul>
+                <strong>Why Important:</strong> Duplicate customer records = payment processing twice, customer service sees incomplete history, joins fail, analytics wrong. One customer counted as 10 = revenue inflated 10x. Duplicates break everything.
+            </div>
+
+            <h4>Data Type & Range Validation - Why This Matters:</h4>
+            <div class="example-box">
+                <pre><code><span class="keyword">SELECT</span> 
+    <span class="string">'RANGE_CHECK'</span> <span class="keyword">AS</span> check_type,
+    <span class="function">COUNT</span>(*) <span class="keyword">AS</span> invalid_records
+<span class="keyword">FROM</span> orders
+<span class="keyword">WHERE</span> 
+    order_date > <span class="function">GETDATE</span>()  <span class="comment">-- Future dates (impossible, indicates bad data or system clock issue)</span>
+    <span class="keyword">OR</span> amount < 0  <span class="comment">-- Negative amounts (should never happen in orders)</span>
+    <span class="keyword">OR</span> quantity <= 0;  <span class="comment">-- Zero/negative quantity (invalid)</span></code></pre>
+                <strong>Query Explanation:</strong>
+                <ul>
+                    <li>WHERE filters to ONLY invalid rows (WHERE acts as validation filter)</li>
+                    <li>order_date > GETDATE() catches future dates (impossible - orders can't be from tomorrow)</li>
+                    <li>amount < 0 catches negative amounts (refunds should be recorded differently, not as negative orders)</li>
+                    <li>quantity <= 0 catches zero/negative quantities (you can't order -5 items)</li>
+                </ul>
+                <strong>Why Important:</strong> Invalid values break calculations. If 5 orders have negative amounts, revenue sum is artificially reduced. If 10 orders are dated in future, time-series analysis breaks (future data doesn't exist yet). Database should REJECT these at input; if they exist, validation rules failed somewhere.
+            </div>
+
+            <h4>Referential Integrity Check - Why This Matters:</h4>
+            <div class="example-box">
+                <pre><code><span class="keyword">SELECT</span> 
+    <span class="string">'ORPHANED_RECORDS'</span> <span class="keyword">AS</span> check_type,
+    <span class="function">COUNT</span>(*) <span class="keyword">AS</span> orphaned_count
+<span class="keyword">FROM</span> orders o
+<span class="keyword">LEFT JOIN</span> customers c 
+    <span class="keyword">ON</span> o.customer_id = c.customer_id
+<span class="keyword">WHERE</span> c.customer_id <span class="keyword">IS NULL</span>;</code></pre>
+                <strong>Query Explanation:</strong>
+                <ul>
+                    <li>LEFT JOIN keeps ALL orders even if customer_id doesn't exist in customers table</li>
+                    <li>WHERE c.customer_id IS NULL = find orders where NO customer exists (orphaned records)</li>
+                    <li>If COUNT > 0, you have broken foreign keys = data integrity issue</li>
+                </ul>
+                <strong>Why Important:</strong> Orphaned records can't join to parent table. "Find all orders for customer 5" returns wrong results if order exists but customer doesn't. Reports break. Dashboards show incomplete data. Orphaned records indicate: incomplete data load, deleted parent record without cascading delete, corrupted import.
+            </div>
+
+            <h3>7.2 Data Freshness Monitoring - Why This Is Critical</h3>
+            <div class="reason-box">
+                <strong>💡 Why Monitor Freshness?</strong>
+                <ul>
+                    <li><strong>Decision-Making Impact:</strong> Executives make decisions based on data. If data is 48 hours stale, decisions are based on outdated information. Business misses opportunities ("customer trending up" - but data is from yesterday when they were trending down)</li>
+                    <li><strong>Pipeline Reliability:</strong> Freshness check detects when ETL pipelines fail silently. Last update was 2 days ago = pipeline hasn't run in 2 days = probably failed and nobody noticed. Early detection prevents cascading failures</li>
+                    <li><strong>SLA Compliance:</strong> Business commitments: "Data refreshes hourly." DRE verifies. If data is 2+ hours stale, you're violating SLA and need to investigate/alert</li>
+                    <li><strong>Anomaly Detection:</strong> If table usually updates 5 times daily but hasn't updated in 8 hours, that's abnormal. Freshness check triggers automatic alerts</li>
+                </ul>
+            </div>
+            <div class="example-box">
+                <pre><code><span class="keyword">SELECT</span> 
+    table_name,
+    <span class="function">MAX</span>(last_updated) <span class="keyword">AS</span> latest_update,
+    <span class="function">DATEDIFF</span>(<span class="keyword">HOUR</span>, <span class="function">MAX</span>(last_updated), <span class="function">GETDATE</span>()) <span class="keyword">AS</span> hours_stale,
+    <span class="keyword">CASE</span> 
+        <span class="keyword">WHEN</span> <span class="function">DATEDIFF</span>(<span class="keyword">HOUR</span>, <span class="function">MAX</span>(last_updated), <span class="function">GETDATE</span>()) > 24 <span class="keyword">THEN</span> <span class="string">'ALERT: STALE DATA'</span>
+        <span class="keyword">WHEN</span> <span class="function">DATEDIFF</span>(<span class="keyword">HOUR</span>, <span class="function">MAX</span>(last_updated), <span class="function">GETDATE</span>()) > 6 <span class="keyword">THEN</span> <span class="string">'WARNING'</span>
+        <span class="keyword">ELSE</span> <span class="string">'OK'</span>
+    <span class="keyword">END</span> <span class="keyword">AS</span> status
+<span class="keyword">FROM</span> table_metadata
+<span class="keyword">GROUP BY</span> table_name;</code></pre>
+                <strong>Why important:</strong> Analysts make decisions based on data. Stale data leads to wrong decisions.
+            </div>
+
+            <h3>7.3 Anomaly Detection - Why Early Detection Saves Money</h3>
+            <div class="reason-box">
+                <strong>💡 Why Detect Anomalies?</strong>
+                <ul>
+                    <li><strong>Prevent Revenue Impact:</strong> 50% drop in order volume detected in 1 hour = investigate immediately, likely find and fix problem quickly. Detected next day = lost a day of revenue</li>
+                    <li><strong>Root Cause Investigation:</strong> Anomaly query shows exactly when drop occurred (March 15 2:00 PM). Data engineer investigates what changed at that time: new code deployed? Server down? API changed?</li>
+                    <li><strong>Automated Response:</strong> Threshold breached = automatic alert/page = on-call engineer investigates. Without anomaly detection, nobody knows there's a problem until customer complaints arrive</li>
+                    <li><strong>Pattern Recognition:</strong> Month-over-month comparison reveals seasonal patterns (holiday dips expected) vs real anomalies (unexpected drops need investigation)</li>
+                </ul>
+            </div>
+            <div class="real-world-box">
+                <strong>🌍 Real-World Scenario:</strong> Detect sudden drops in data volume (potential pipeline failure).
+                <pre><code><span class="keyword">SELECT</span> 
+    <span class="function">CAST</span>(order_date <span class="keyword">AS DATE</span>) <span class="keyword">AS</span> date,
+    <span class="function">COUNT</span>(*) <span class="keyword">AS</span> order_count,
+    <span class="function">LAG</span>(<span class="function">COUNT</span>(*)) <span class="keyword">OVER</span> (<span class="keyword">ORDER BY</span> <span class="function">CAST</span>(order_date <span class="keyword">AS DATE</span>)) <span class="keyword">AS</span> prev_day_count,
+    <span class="keyword">CASE</span>
+        <span class="keyword">WHEN</span> <span class="function">COUNT</span>(*) < <span class="function">LAG</span>(<span class="function">COUNT</span>(*)) <span class="keyword">OVER</span> (...) * 0.5 <span class="keyword">THEN</span> <span class="string">'ALERT: 50% DROP'</span>
+        <span class="keyword">ELSE</span> <span class="string">'NORMAL'</span>
+    <span class="keyword">END</span> <span class="keyword">AS</span> anomaly_check
+<span class="keyword">FROM</span> orders
+<span class="keyword">GROUP BY</span> <span class="function">CAST</span>(order_date <span class="keyword">AS DATE</span>)
+<span class="keyword">ORDER BY</span> date;</code></pre>
+            </div>
+
+            <div class="interview-tips">
+                <h4>🎯 DRE Interview Tips:</h4>
+                <ul>
+                    <li>Always discuss data quality first - it's your core responsibility</li>
+                    <li>Know how to detect NULL, duplicates, and anomalies</li>
+                    <li>Be ready to explain how you'd set up monitoring</li>
+                    <li>Mention "data freshness" and "referential integrity"</li>
+                    <li>Think about impact on business when discussing quality issues</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Section 8: Performance -->
+        <section id="performance">
+            <h2>📈 Performance Optimization Strategies</h2>
+
+            <h3>8.1 Execution Plans - Understanding Query Performance</h3>
+            <div class="concept-box">
+                <strong>What is an Execution Plan?</strong> A detailed breakdown of HOW the database executes your query, showing operations, costs, and row counts.
+            </div>
+
+            <div class="reason-box">
+                <strong>💡 Why Read Execution Plans?</strong>
+                <ul>
+                    <li><strong>Identify Bottlenecks:</strong> Execution plan shows cost percentage per operation. Join = 60% of cost, aggregation = 30%, sort = 10%. Fix the 60% join first (biggest impact). Without plan, you optimize blind</li>
+                    <li><strong>Spot Index Opportunities:</strong> Plan shows "Table Scan" (reads every row) vs "Seek" (jumps to relevant rows via index). If operation is scanning when it should seek, index is missing. Database is doing brute-force work that 1-minute index creation solves</li>
+                    <li><strong>Verify Join Strategy:</strong> Database chooses join type: Nested Loop (good for small sets), Hash Join (good for large distinct values), Merge Join (good for pre-sorted data). Wrong choice = 10x slower. Plan shows if choice is optimal</li>
+                    <li><strong>Discover Memory Spills:</strong> If query uses more memory than available, data spills to disk (100x slower). Plan warns you: "Spill events detected." Solution: add index, add memory, or restructure query</li>
+                    <li><strong>Quantify Impact:</strong> Plan estimates rows at each step. If estimation says 10 rows but actual is 1M, statistics are stale. Rebuild statistics = better optimization going forward</li>
+                </ul>
+            </div>
+
+            <h3>8.2 Common Performance Issues & Solutions - Why They Happen</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Problem</th>
+                        <th>Root Cause</th>
+                        <th>Why It Happens</th>
+                        <th>Solution</th>
+                        <th>Performance Gain</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Full Table Scan</strong></td>
+                        <td>No index on WHERE column</td>
+                        <td>Database must read every row, checking each one. Like finding a person in phonebook by scanning every name (wasteful)</td>
+                        <td>Create index on WHERE column</td>
+                        <td>10-100x faster</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Slow JOIN</strong></td>
+                        <td>No index on join column</td>
+                        <td>Joining tables without indexes forces nested loops: for each order, scan ALL customers looking for match (1M * 1M = trillion comparisons)</td>
+                        <td>Index foreign key column</td>
+                        <td>5-50x faster</td>
+                    </tr>
+                    <tr>
+                        <td><strong>SELECT *</strong></td>
+                        <td>Retrieving all columns</td>
+                        <td>SELECT * fetches 50 columns when you only need 5. Extra data = more network bandwidth, more memory, slower overall</td>
+                        <td>Select only needed columns</td>
+                        <td>2-5x faster</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Function in WHERE</strong></td>
+                        <td>YEAR(date) disables index</td>
+                        <td>WHERE YEAR(date) = 2024 must compute YEAR() for every row, then compare. Can't use index because index is on raw date, not computed year</td>
+                        <td>Use range: WHERE date >= '2024-01-01' AND date < '2025-01-01'</td>
+                        <td>10-100x faster</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Correlated Subquery</strong></td>
+                        <td>Runs for each row</td>
+                        <td>Query has subquery in WHERE: For each employee, subquery runs separately. 1000 employees = 1000 subquery executions</td>
+                        <td>Convert to JOIN or CTE</td>
+                        <td>100-1000x faster</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>8.3 Before & After Optimization Examples - Technical Deep-Dive</h3>
+            <div class="grid-2">
+                <div>
+                    <strong>❌ SLOW (Full Table Scan):</strong>
+                    <pre><code><span class="keyword">SELECT</span> *
+<span class="keyword">FROM</span> large_orders
+<span class="keyword">WHERE</span> <span class="function">YEAR</span>(order_date) = 2024;
+<span class="comment">-- Problem:</span>
+<span class="comment">-- 1. YEAR() function on every row</span>
+<span class="comment">-- 2. SELECT * fetches all columns</span>
+<span class="comment">-- 3. No index can be used</span>
+<span class="comment">-- Result: Full table scan, 30 seconds</span></code></pre>
+                </div>
+                <div>
+                    <strong>✅ FAST (Index Seek):</strong>
+                    <pre><code><span class="keyword">SELECT</span> order_id, amount
+<span class="keyword">FROM</span> large_orders
+<span class="keyword">WHERE</span> order_date >= <span class="string">'2024-01-01'</span>
+  <span class="keyword">AND</span> order_date < <span class="string">'2025-01-01'</span>;
+<span class="comment">-- Benefits:</span>
+<span class="comment">-- 1. No function = index can be used</span>
+<span class="comment">-- 2. Range query = index seek</span>
+<span class="comment">-- 3. Only needed columns fetched</span>
+<span class="comment">-- Result: Index seek, 0.3 seconds (100x faster)</span></code></pre>
+                </div>
+            </div>
+            <div class="grid-2">
+                <div>
+                    <strong>❌ SLOW (Correlated Subquery):</strong>
+                    <pre><code><span class="keyword">SELECT</span> e.name
+<span class="keyword">FROM</span> employees e
+<span class="keyword">WHERE</span> salary > (
+    <span class="keyword">SELECT</span> <span class="function">AVG</span>(salary)
+    <span class="keyword">FROM</span> employees e2
+    <span class="keyword">WHERE</span> e2.dept = e.dept
+);
+<span class="comment">-- Problem:</span>
+<span class="comment">-- Subquery runs for EACH employee row</span>
+<span class="comment">-- 1000 employees = 1000 subquery runs</span>
+<span class="comment">-- Result: ~10 seconds</span></code></pre>
+                </div>
+                <div>
+                    <strong>✅ FAST (CTE/JOIN):</strong>
+                    <pre><code><span class="keyword">WITH</span> dept_avg <span class="keyword">AS</span> (
+    <span class="keyword">SELECT</span> dept, <span class="function">AVG</span>(salary) avg_sal
+    <span class="keyword">FROM</span> employees
+    <span class="keyword">GROUP BY</span> dept
+)
+<span class="keyword">SELECT</span> e.name
+<span class="keyword">FROM</span> employees e
+<span class="keyword">JOIN</span> dept_avg d
+    <span class="keyword">ON</span> e.dept = d.dept
+<span class="keyword">WHERE</span> e.salary > d.avg_sal;
+<span class="comment">-- Benefits:</span>
+<span class="comment">-- Avg calculated ONCE (5 depts)</span>
+<span class="comment">-- Subquery runs 1 time, not 1000</span>
+<span class="comment">-- Result: ~0.1 seconds (100x faster)</span></code></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 9: Interview Q&A -->
+        <section id="interview-qa">
+            <h2>🎯 Interview Q&A - Essential Topics</h2>
+
+            <h3>Basic Level Questions</h3>
+
+            <div class="example-box">
+                <h4>Q1: Explain INNER JOIN vs LEFT JOIN</h4>
+                <p><strong>Why This Question Is Asked:</strong> Interviewers test if you understand data integrity. Choosing wrong join type breaks reports. INNER JOIN loses data silently. LEFT JOIN adds NULL handling complexity.</p>
+                <p><strong>Answer Structure:</strong></p>
+                <ul>
+                    <li>Define INNER JOIN: Only rows where BOTH tables match. Like intersection of two circles</li>
+                    <li>Define LEFT JOIN: All rows from left table + matching rows from right. Right side shows NULL if no match</li>
+                    <li>Show practical difference with examples</li>
+                    <li>Mention when to use each: INNER for verified relationships, LEFT for finding missing data</li>
+                    <li>Explain how to identify unmatched records using IS NULL</li>
+                </ul>
+                <pre><code><span class="comment">-- INNER JOIN: Only customers WITH orders</span>
+<span class="keyword">SELECT</span> * <span class="keyword">FROM</span> customers c
+<span class="keyword">INNER JOIN</span> orders o <span class="keyword">ON</span> c.id = o.customer_id;
+<span class="comment">-- Result: If 1000 customers exist but only 950 have orders,</span>
+<span class="comment">-- this returns 950 rows. Missing 50 customers (data quality issue!)</span>
+
+<span class="comment">-- LEFT JOIN: All customers (with or without orders)</span>
+<span class="keyword">SELECT</span> * <span class="keyword">FROM</span> customers c
+<span class="keyword">LEFT JOIN</span> orders o <span class="keyword">ON</span> c.id = o.customer_id;
+<span class="comment">-- Result: All 1000 customers. 50 customers show NULL in order columns</span>
+<span class="comment">-- Now you see the problem! You can investigate why 50 have no orders</span></code></pre>
+                <p><strong>DRE Perspective:</strong> LEFT JOIN reveals data quality issues. You discover missing orders, which could indicate: incomplete ETL load, customer service failures, payment processing problems. INNER JOIN would hide these issues.</p>
+            </div>
+
+            <div class="example-box">
+                <h4>Q2: What's the difference between GROUP BY and PARTITION BY?</h4>
+                <p><strong>Why This Question Is Asked:</strong> This separates junior developers from experienced ones. Many people confuse these. Understanding when to use each shows SQL mastery.</p>
+                <p><strong>Key Differences:</strong></p>
+                <ul>
+                    <li><strong>GROUP BY:</strong> COLLAPSES rows - returns 1 row per group. Use when you want summaries, not details</li>
+                    <li><strong>PARTITION BY:</strong> KEEPS all rows - adds aggregate function per partition to each row. Use when you want details PLUS aggregates</li>
+                    <li><strong>Performance:</strong> GROUP BY reduces output dramatically (1000 employees → 5 departments). PARTITION BY keeps full detail (1000 rows with dept average)</li>
+                </ul>
+                <pre><code><span class="comment">-- GROUP BY: Returns 1 row per department with average salary</span>
+<span class="keyword">SELECT</span> dept_id, <span class="function">AVG</span>(salary) avg_salary
+<span class="keyword">FROM</span> employees
+<span class="keyword">GROUP BY</span> dept_id;
+<span class="comment">-- Output: 5 rows (if 5 departments) - individual employee data LOST</span>
+<span class="comment">-- Use when: Creating summary reports, dashboards showing dept stats</span>
+
+<span class="comment">-- PARTITION BY: Returns ALL employee rows with dept average</span>
+<span class="keyword">SELECT</span> employee_id, salary, dept_id,
+       <span class="function">AVG</span>(salary) <span class="keyword">OVER</span> (<span class="keyword">PARTITION BY</span> dept_id) avg_dept_salary
+<span class="keyword">FROM</span> employees;
+<span class="comment">-- Output: 100 rows (if 100 employees) - see individual + dept average</span>
+<span class="comment">-- Use when: Comparing each employee to dept average, ranking within dept</span></code></pre>
+                <p><strong>Real-World Example:</strong> HR wants to find employees earning MORE than their dept average (potential overpayment or high performer). PARTITION BY lets you see both individual salary AND dept average in same row. GROUP BY would force you to join the aggregates back to original data (inefficient).</p>
+            </div>
+
+            <div class="example-box">
+                <h4>Q3: How do you find and remove duplicate records?</h4>
+                <p><strong>Why This Question Is Asked:</strong> DREs deal with duplicates constantly. Data imports often create duplicates. You need to detect AND fix them without corrupting data.</p>
+                <p><strong>Multi-Step Process:</strong></p>
+                <pre><code><span class="comment">-- STEP 1: Identify duplicates (which emails appear multiple times?)</span>
+<span class="keyword">SELECT</span> email, <span class="function">COUNT</span>(*) count
+<span class="keyword">FROM</span> customers
+<span class="keyword">GROUP BY</span> email
+<span class="keyword">HAVING</span> <span class="function">COUNT</span>(*) > 1
+<span class="keyword">ORDER BY</span> count <span class="keyword">DESC</span>;
+<span class="comment">-- Output: Shows email appears 5 times, another appears 2 times, etc</span>
+
+<span class="comment">-- STEP 2: Use ROW_NUMBER to mark duplicates (keep first, flag rest)</span>
+<span class="keyword">WITH</span> ranked <span class="keyword">AS</span> (
+    <span class="keyword">SELECT</span> *, 
+           <span class="function">ROW_NUMBER</span>() <span class="keyword">OVER</span> (<span class="keyword">PARTITION BY</span> email <span class="keyword">ORDER BY</span> id) <span class="keyword">AS</span> rn
+    <span class="keyword">FROM</span> customers
+)
+<span class="comment">-- rn = 1 = first occurrence (keep this)</span>
+<span class="comment">-- rn = 2, 3, 4... = duplicates (delete these)</span>
+
+<span class="comment">-- STEP 3: DELETE only duplicates (rn > 1)</span>
+<span class="keyword">DELETE FROM</span> ranked <span class="keyword">WHERE</span> rn > 1;
+<span class="comment">-- Result: All duplicates removed, first occurrence preserved</span></code></pre>
+                <p><strong>Why This Logic:</strong> PARTITION BY email groups all duplicates. ORDER BY id ensures oldest record is rn=1 (you might want to keep oldest customer creation). ROW_NUMBER gives each group member a unique number. rn > 1 catches all duplicates. Simple DELETE removes them.</p>
+            </div>
+
+            <div class="example-box">
+                <h4>Q4: What's the difference between WHERE and HAVING?</h4>
+                <p><strong>Why This Question Is Asked:</strong> WHERE and HAVING execute at different times in query processing. Using wrong one is subtle bug that produces wrong results.</p>
+                <p><strong>Execution Order (Critical):</strong></p>
+                <ol>
+                    <li>WHERE filters ROWS BEFORE grouping</li>
+                    <li>GROUP BY groups remaining rows</li>
+                    <li>Aggregate functions (COUNT, SUM, AVG) calculate PER GROUP</li>
+                    <li>HAVING filters GROUPS AFTER aggregation</li>
+                </ol>
+                <pre><code><span class="comment">-- WHERE: Filters rows BEFORE grouping</span>
+<span class="keyword">SELECT</span> dept_id, <span class="function">COUNT</span>(*) <span class="keyword">AS</span> emp_count
+<span class="keyword">FROM</span> employees
+<span class="keyword">WHERE</span> salary > 50000  <span class="comment">-- BEFORE grouping: remove low earners first</span>
+<span class="keyword">GROUP BY</span> dept_id;
+<span class="comment">-- Result: Each dept's count of employees earning >50k (only)</span>
+<span class="comment">-- Can't use aggregate functions in WHERE (they don't exist yet)</span>
+
+<span class="comment">-- HAVING: Filters groups AFTER aggregation</span>
+<span class="keyword">SELECT</span> dept_id, <span class="function">AVG</span>(salary) <span class="keyword">AS</span> avg_sal
+<span class="keyword">FROM</span> employees
+<span class="keyword">GROUP BY</span> dept_id
+<span class="keyword">HAVING</span> <span class="function">AVG</span>(salary) > 60000;  <span class="comment">-- AFTER grouping: only depts with high avg</span>
+<span class="comment">-- Result: Only departments where average salary exceeds 60k</span>
+<span class="comment">-- HAVING can use aggregate functions (they're calculated now)</span></code></pre>
+                <p><strong>Performance Tip:</strong> Use WHERE whenever possible to reduce rows BEFORE grouping (faster). HAVING filters groups (fewer rows to filter). WHERE on 1M rows is faster than HAVING on 5 groups.</p>
+            </div>
+
+            <h3>Intermediate Level Questions</h3>
+
+            <div class="example-box">
+                <h4>Q5: Explain a real-world scenario where you detected a data quality issue</h4>
+                <p><strong>Why This Question Is Asked:</strong> This shows you actually work with data. Theory is one thing; practical investigation skills matter for DREs. Interviewers want to hear your thought process.</p>
+                <p><strong>Structure Your Answer (STAR Format):</strong></p>
+                <ol>
+                    <li><strong>Situation:</strong> Describe the issue you discovered (e.g., NULL values, duplicates, late data)</li>
+                    <li><strong>Task:</strong> What was your responsibility in investigating?</li>
+                    <li><strong>Action:</strong> Show the SQL query you wrote to detect it</li>
+                    <li><strong>Result:</strong> What you discovered and how you fixed it</li>
+                </ol>
+                <p><strong>Example Answer:</strong></p>
+                <pre><code><span class="comment">-- Scenario: Customer orders suddenly dropped 50% on March 15 at 2:00 PM</span>
+
+<span class="comment">-- Step 1: Detect the issue (daily trend)</span>
+<span class="keyword">SELECT</span> 
+    <span class="function">CAST</span>(created_at <span class="keyword">AS DATE</span>) order_date,
+    <span class="function">COUNT</span>(*) <span class="keyword">AS</span> daily_orders,
+    <span class="function">LAG</span>(<span class="function">COUNT</span>(*)) <span class="keyword">OVER</span> (<span class="keyword">ORDER BY</span> <span class="function">CAST</span>(created_at <span class="keyword">AS DATE</span>)) prev_day
+<span class="keyword">FROM</span> orders
+<span class="keyword">GROUP BY</span> <span class="function">CAST</span>(created_at <span class="keyword">AS DATE</span>)
+<span class="keyword">ORDER BY</span> order_date <span class="keyword">DESC</span>;
+
+<span class="comment">-- Result showed: March 14: 1000 orders, March 15: 500 orders</span>
+
+<span class="comment">-- Step 2: Narrow down to hourly level (when exactly?)</span>
+<span class="keyword">SELECT</span> 
+    <span class="function">DATEPART</span>(HOUR, created_at) hour_of_day,
+    <span class="function">COUNT</span>(*) <span class="keyword">AS</span> hourly_orders
+<span class="keyword">FROM</span> orders
+<span class="keyword">WHERE</span> <span class="function">CAST</span>(created_at <span class="keyword">AS DATE</span>) = <span class="string">'2024-03-15'</span>
+<span class="keyword">GROUP BY</span> <span class="function">DATEPART</span>(HOUR, created_at)
+<span class="keyword">ORDER BY</span> hour_of_day;
+
+<span class="comment">-- Result: 2:00 PM is when orders stopped appearing</span>
+<span class="comment">-- Investigation: Found server deployment at 2:00 PM that broke payment API</span>
+<span class="comment">-- Fix: Rolled back deployment, resumed order processing</span></code></pre>
+                <p><strong>Why This Matters:</strong> Shows you can: (1) detect anomalies with aggregations, (2) drill down with time-based analysis, (3) connect data issues to technical root causes, (4) take action to fix it. These are core DRE skills.</p>
+            </div>
+
+            <div class="example-box">
+                <h4>Q6: How would you optimize a slow query?</h4>
+                <p><strong>Why This Question Is Asked:</strong> Performance optimization is a daily DRE task. Interviewers want your systematic problem-solving approach, not just "add an index."</p>
+                <p><strong>Systematic 5-Step Process (Show Your Thinking):</strong></p>
+                <ol>
+                    <li><strong>Check Execution Plan:</strong> Run query with execution plan enabled. Identify highest-cost operation (usually Table Scan). Focus optimization there first</li>
+                    <li><strong>Find Missing Indexes:</strong> Plan shows "Table Scan" instead of "Seek". Create index on WHERE/JOIN columns. One index often solves slow query</li>
+                    <li><strong>Remove Unnecessary Columns:</strong> SELECT * fetches all 50 columns when only 5 needed. Select only required columns</li>
+                    <li><strong>Avoid Functions on Indexed Columns:</strong> WHERE YEAR(date) = 2024 disables index. Use range: WHERE date >= '2024-01-01' AND date < '2025-01-01'</li>
+                    <li><strong>Eliminate Correlated Subqueries:</strong> If subquery runs in WHERE, it executes for EACH row. Convert to JOIN or CTE (executes once)</li>
+                </ol>
+                <p><strong>Before/After Example:</strong></p>
+                <pre><code><span class="comment">❌ SLOW (correlates subquery in WHERE, runs 1000 times)</span>
+<span class="keyword">SELECT</span> * <span class="keyword">FROM</span> employees
+<span class="keyword">WHERE</span> salary > (
+    <span class="keyword">SELECT</span> <span class="function">AVG</span>(salary) <span class="keyword">FROM</span> employees e2
+    <span class="keyword">WHERE</span> e2.department = employees.department
+);
+
+<span class="comment">✅ FAST (CTE, runs subquery once)</span>
+<span class="keyword">WITH</span> dept_avg <span class="keyword">AS</span> (
+    <span class="keyword">SELECT</span> department, <span class="function">AVG</span>(salary) avg_sal
+    <span class="keyword">FROM</span> employees
+    <span class="keyword">GROUP BY</span> department
+)
+<span class="keyword">SELECT</span> e.* <span class="keyword">FROM</span> employees e
+<span class="keyword">JOIN</span> dept_avg d <span class="keyword">ON</span> e.department = d.department
+<span class="keyword">WHERE</span> e.salary > d.avg_sal;</code></pre>
+            </div>
+
+            <h3>Advanced Level Questions</h3>
+
+            <div class="example-box">
+                <h4>Q7: Explain window functions and when to use them</h4>
+                <p><strong>Why This Question Is Asked:</strong> Window functions are modern SQL. If you don't know them, you're using GROUP BY for everything (inefficient). Demonstrates advanced SQL knowledge.</p>
+                <p><strong>Key Concept:</strong> Window functions calculate aggregates WITHOUT collapsing rows. You see individual values PLUS aggregates in same query.</p>
+                <p><strong>Common Use Cases:</strong></p>
+                <ul>
+                    <li><strong>Running Totals:</strong> See cumulative sum at each date (sales momentum). Compare to previous total instantly</li>
+                    <li><strong>Ranking:</strong> Rank employees by salary within department. Identify top performers per dept</li>
+                    <li><strong>Row Comparison:</strong> LAG gets previous value. Calculate month-over-month growth without self-join</li>
+                    <li><strong>Percentiles:</strong> PERCENTILE_CONT calculates quartiles. Find top/bottom 25% of customers</li>
+                </ul>
+                <pre><code><span class="comment">-- Running total example: cumulative sales by date</span>
+<span class="keyword">SELECT</span> 
+    sale_date,
+    amount,
+    <span class="function">SUM</span>(amount) <span class="keyword">OVER</span> (<span class="keyword">ORDER BY</span> sale_date) running_total,
+    <span class="comment">-- Compare to previous day using LAG</span>
+    <span class="function">LAG</span>(<span class="function">SUM</span>(amount)) <span class="keyword">OVER</span> (<span class="keyword">ORDER BY</span> sale_date) prev_total,
+    <span class="comment">-- Calculate growth rate</span>
+    (<span class="function">SUM</span>(amount) / <span class="function">LAG</span>(<span class="function">SUM</span>(amount)) <span class="keyword">OVER</span> (...) - 1) * 100 growth_pct
+<span class="keyword">FROM</span> daily_sales
+<span class="keyword">ORDER BY</span> sale_date;
+
+<span class="comment">-- Why use: See growth trends. Identify when sales peaked/dipped</span>
+<span class="comment">-- Without window functions: Would need JOIN to previous day (complex)</span></code></pre>
+            </div>
+
+            <div class="example-box">
+                <h4>Q8: Describe how you'd build a data quality dashboard</h4>
+                <p><strong>Why This Question Is Asked:</strong> DREs build monitoring systems, not just run queries. This tests if you can architect solutions for ongoing monitoring.</p>
+                <p><strong>Dashboard Architecture (Multi-Layer):</strong></p>
+                <p><strong>Layer 1: Validation Queries</strong> (detect current problems)</p>
+                <pre><code><span class="comment">-- Detect NULL values</span>
+<span class="keyword">SELECT</span> 
+    <span class="string">'NULL_EMAILS'</span> <span class="keyword">AS</span> check_type,
+    <span class="function">COUNT</span>(*) - <span class="function">COUNT</span>(email) <span class="keyword">AS</span> issue_count
+<span class="keyword">FROM</span> customers;</code></pre>
+                <p><strong>Layer 2: Freshness Checks</strong> (detect staleness)</p>
+                <pre><code><span class="comment">-- When was data last updated?</span>
+<span class="keyword">SELECT</span> table_name, <span class="function">MAX</span>(updated_at) latest,
+        <span class="function">DATEDIFF</span>(HOUR, <span class="function">MAX</span>(updated_at), <span class="function">GETDATE</span>()) hours_stale
+<span class="keyword">FROM</span> tables;</code></pre>
+                <p><strong>Layer 3: Store Results</strong> (historical tracking)</p>
+                <pre><code><span class="comment">-- Insert check results into log table (keeps history)</span>
+<span class="keyword">INSERT INTO</span> quality_log 
+<span class="keyword">SELECT</span> 
+    <span class="string">'NULL_CHECK'</span> check_type,
+    <span class="function">COUNT</span>(*) - <span class="function">COUNT</span>(email) issue_count,
+    <span class="function">GETDATE</span>() check_timestamp
+<span class="keyword">FROM</span> customers;</code></pre>
+                <p><strong>Layer 4: Alerting</strong> (notify on thresholds)</p>
+                <pre><code><span class="comment">-- Alert when issues exceed threshold</span>
+<span class="keyword">SELECT</span> *
+<span class="keyword">FROM</span> quality_log
+<span class="keyword">WHERE</span> 
+    issue_count > 100  <span class="comment">-- More than 100 issues = alert</span>
+    <span class="keyword">AND</span> check_timestamp = <span class="function">CAST</span>(<span class="function">GETDATE</span>() <span class="keyword">AS DATE</span>);</code></pre>
+                <p><strong>Why This Architecture:</strong> Layer 1 finds problems. Layer 2 validates data timeliness. Layer 3 tracks history (see trends). Layer 4 automates alerting (no manual checking). Repeat every hour = continuous monitoring.</p>
+            </div>
+
+            <div class="interview-tips">
+                <h4>🎯 General Interview Tips:</h4>
+                <ul>
+                    <li>Always explain the "why" behind your SQL choices</li>
+                    <li>Show knowledge of performance implications</li>
+                    <li>Discuss data quality first - it's your core responsibility</li>
+                    <li>Draw diagrams for joins if asked</li>
+                    <li>Ask clarifying questions before writing complex queries</li>
+                    <li>Mention index usage and query optimization</li>
+                    <li>Be ready to explain business impact of data issues</li>
+                    <li>Practice writing queries from scratch under time pressure</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Section 10: Top 25 DRE Interview Questions -->
+        <section id="top-25-questions">
+            <h2>🎯 Top 25 DRE Interview Questions & Answers</h2>
+            <p><strong>Complete preparation guide covering all common DRE interview topics. Master these and you're ready!</strong></p>
+
+            <h3>Intermediate Level Questions (Q9-Q16)</h3>
+
+            <div class="example-box">
+                <h4>Q9: What's a data pipeline and what can go wrong?</h4>
+                <p><strong>Answer:</strong> A data pipeline is the automated flow: Extract data from source → Transform (clean/enrich) → Load into destination.</p>
+                <p><strong>Common Failures:</strong></p>
+                <ul>
+                    <li><strong>Extract Failures:</strong> Source system down, connection timeout, API limit reached</li>
+                    <li><strong>Transform Failures:</strong> NULL values break calculations, duplicates introduce wrong metrics, invalid data types</li>
+                    <li><strong>Load Failures:</strong> Target table full, foreign key violation, duplicate primary key</li>
+                    <li><strong>Late Data:</strong> Records arrive hours/days late, breaking freshness SLAs</li>
+                </ul>
+                <p><strong>DRE's Role:</strong> Detect failures, alert teams, implement recovery (backfill missing data, restart pipelines)</p>
+            </div>
+
+            <div class="example-box">
+                <h4>Q10: How would you monitor data freshness?</h4>
+                <pre><code><span class="keyword">SELECT</span> 
+    table_name,
+    <span class="function">MAX</span>(updated_at) last_update,
+    <span class="function">DATEDIFF</span>(MINUTE, <span class="function">MAX</span>(updated_at), <span class=\"function\">GETDATE</span>()) minutes_since_update,
+    <span class=\"keyword\">CASE</span>
+        <span class=\"keyword\">WHEN</span> <span class=\"function\">DATEDIFF</span>(MINUTE, <span class=\"function\">MAX</span>(updated_at), <span class=\"function\">GETDATE</span>()) > 60 <span class=\"keyword\">THEN</span> <span class=\"string\">'ALERT: STALE'</span>
+        <span class=\"keyword\">WHEN</span> <span class=\"function\">DATEDIFF</span>(MINUTE, <span class=\"function\">MAX</span>(updated_at), <span class=\"function\">GETDATE</span>()) > 30 <span class=\"keyword\">THEN</span> <span class=\"string\">'WARNING'</span>
+        <span class=\"keyword\">ELSE</span> <span class=\"string\">'OK'</span>
+    <span class=\"keyword\">END</span> status
+<span class=\"keyword\">FROM</span> table_metadata
+<span class=\"keyword\">GROUP BY</span> table_name;</code></pre>
+                <p><strong>Why Important:</strong> Stale data = wrong decisions. Monitor every hour. Alert if >60 min stale.</p>
+            </div>
+
+            <div class="example-box">
+                <h4>Q11: Explain data lineage and why it matters</h4>
+                <p><strong>Answer:</strong> Data lineage traces where data comes from, how it's transformed, and where it goes. Source → Transformation → Destination.</p>
+                <p><strong>Why DREs Need It:</strong></p>
+                <ul>
+                    <li><strong>Troubleshooting:</strong> If report is wrong, trace back: which source table? What transformation? Did it get loaded correctly?</li>
+                    <li><strong>Impact Analysis:</strong> If source data changes, what dashboards/reports are affected?</li>
+                    <li><strong>Compliance:</strong> Financial audits need to know: where did this number come from? How was it calculated?</li>
+                    <li><strong>Recovery:</strong> If load failed midway, which downstream reports are now stale?</li>
+                </ul>
+                <p><strong>Modern Tools:</strong> Data catalogs (Collibra, Alation) track lineage automatically. Manual: document transformations in comments/wiki.</p>
+            </div>
+
+            <div class="example-box">
+                <h4>Q12: How do you handle schema changes in production?</h4>
+                <p><strong>Answer:</strong> Schema changes (add/remove columns) must not break pipelines or reports.</p>
+                <p><strong>Safe Approach:</strong></p>
+                <ol>
+                    <li><strong>Backward Compatibility:</strong> Add new columns with DEFAULT values (don't break existing inserts)</li>
+                    <li><strong>Plan Deprecation:</strong> If removing column, announce 2 quarters in advance (let consumers migrate)</li>
+                    <li><strong>Test First:</strong> Run changes on staging/test environment, ensure pipelines still work</li>
+                    <li><strong>Version Control:</strong> Track schema in git (SQL scripts), so you can rollback if needed</li>
+                    <li><strong>Communication:</strong> Notify all teams using the table: this column is being added/removed</li>
+                </ol>
+                <p><strong>Example Safe Change:</strong> Add column with default: <code>ALTER TABLE users ADD email_verified BIT DEFAULT 0;</code> (doesn't break existing code)</p>
+            </div>
+
+            <div class="example-box">
+                <h4>Q13: What's the difference between data completeness and data accuracy?</h4>
+                <p><strong>Answer:</strong></p>
+                <ul>
+                    <li><strong>Completeness:</strong> Do we have all the data? Are fields NULL when they shouldn't be? (100% records, 95% have email = 5% incomplete)</li>
+                    <li><strong>Accuracy:</strong> Is the data correct? Is email format valid? Is age realistic (not -5)? (100% complete but wrong values = inaccurate)</li>
+                </ul>
+                <p><strong>Examples:</strong></p>
+                <ul>
+                    <li>Complete but Inaccurate: 1000 customers all with email=&quot;test@test.com&quot; (all have email, but wrong)</li>
+                    <li>Accurate but Incomplete: 95 customers have correct emails, 5 have NULL</li>
+                    <li>Both Complete and Accurate: 100 customers with valid emails (ideal!)</li>
+                </ul>
+                <p><strong>DRE's Job:</strong> Monitor both. Alert if completeness <95% OR if accuracy patterns break (too many &quot;test@&quot; emails = fake data?)</p>
+            </div>
+
+            <div class="example-box">
+                <h4>Q14: How do you validate data after a migration?</h4>
+                <p><strong>Answer:</strong> Compare source and target using reconciliation queries.</p>
+                <pre><code><span class=\"comment\">-- Step 1: Count match</span>
+<span class=\"keyword\">SELECT</span> 
+    <span class=\"string\">'ROW_COUNT'</span> check_type,
+    (SELECT <span class=\"function\">COUNT</span>(*) FROM source.table) source_count,
+    (SELECT <span class=\"function\">COUNT</span>(*) FROM target.table) target_count,
+    CASE WHEN (SELECT <span class=\"function\">COUNT</span>(*) FROM source.table) = (SELECT <span class=\"function\">COUNT</span>(*) FROM target.table) 
+         THEN 'PASS' ELSE 'FAIL' END status;
+
+<span class=\"comment\">-- Step 2: Check for orphaned records in target (shouldn't exist)</span>
+<span class=\"keyword\">SELECT</span> COUNT(*) extra_records
+<span class=\"keyword\">FROM</span> target.table t
+<span class=\"keyword\">LEFT JOIN</span> source.table s ON t.id = s.id
+<span class=\"keyword\">WHERE</span> s.id IS NULL;
+
+<span class=\"comment\">-- Step 3: Compare column sums (for numeric columns)</span>
+<span class=\"keyword\">SELECT</span> 
+    SUM(amount) source_sum,
+    SUM(amount) target_sum
+<span class=\"keyword\">FROM</span> source.table, target.table;</code></pre>
+                <p><strong>Success Criteria:</strong> Row counts match, no extra records in target, column sums match, all constraints pass</p>
+            </div>
+
+            <div class="example-box">
+                <h4>Q15: Explain what an SLA is and why it matters for DREs</h4>
+                <p><strong>Answer:</strong> SLA (Service Level Agreement) = commitment to business: "Data will be available by 8 AM daily, 99.9% uptime."</p>
+                <p><strong>DRE's SLA Responsibilities:</strong></p>
+                <ul>
+                    <li><strong>Data Freshness SLA:</strong> "Orders data updated within 2 hours of order placement"</li>
+                    <li><strong>Availability SLA:</strong> "Report server up 99.5% of business hours"</li>
+                    <li><strong>Accuracy SLA:</strong> "95% of records have valid data"</li>
+                    <li><strong>Performance SLA:</strong> "Reports load within 30 seconds"</li>
+                </ul>
+                <p><strong>If SLA Breached:</strong> Customer gets credit, business reputation damaged. DRE investigates: Why was data late? Why was server down? Implement fixes to prevent recurrence.</p>
+                <p><strong>DRE's Job:</strong> Build monitoring to warn BEFORE SLA breach (alert at 80-minute mark if 2-hour SLA)</p>
+            </div>
+
+            <div class="example-box">
+                <h4>Q16: What's the difference between batch and streaming data?</h4>
+                <p><strong>Answer:</strong></p>
+                <ul>
+                    <li><strong>Batch:</strong> Data processed in chunks, scheduled times (nightly export, daily report). Simple, but late.</li>
+                    <li><strong>Streaming:</strong> Continuous data flow, real-time processing (Kafka, Kinesis). Complex, but fresh.</li>
+                </ul>
+                <p><strong>Example Batch:</strong> Every night at 11 PM, extract 24 hours of orders, transform, load. Report ready at midnight. Yesterday's data.</p>
+                <p><strong>Example Streaming:</strong> Order placed → Kafka topic → Real-time processing → Available in dashboard within seconds.</p>
+                <p><strong>DRE Monitoring Differences:</strong></p>
+                <ul>
+                    <li><strong>Batch:</strong> Check if job ran at scheduled time, no errors, correct row count</li>
+                    <li><strong>Streaming:</strong> Monitor lag (latency between event and processing), check for dropped messages, memory usage</li>
+                </ul>
+            </div>
+
+            <h3>Advanced Level Questions (Q17-Q25)</h3>
+
+            <div class="example-box">
+                <h4>Q17: Describe a complex data quality issue you solved</h4>
+                <p><strong>Example Scenario:</strong> Customer revenue report showed 50% dip, but sales team reported record revenue.</p>
+                <p><strong>Investigation Steps:</strong></p>
+                <pre><code><span class=\"comment\">-- Step 1: Find the discrepancy</span>
+<span class=\"keyword\">SELECT</span> <span class=\"function\">SUM</span>(amount) report_revenue <span class=\"keyword\">FROM</span> revenue_table;  <span class=\"comment\">-- 50M</span>
+<span class=\"keyword\">SELECT</span> <span class=\"function\">SUM</span>(amount) actual_revenue <span class=\"keyword\">FROM</span> source_db;    <span class=\"comment\">-- 100M</span>
+
+<span class=\"comment\">-- Step 2: Find missing records</span>
+<span class=\"keyword\">SELECT</span> COUNT(*)
+<span class=\"keyword\">FROM</span> source_db s
+<span class=\"keyword\">LEFT JOIN</span> revenue_table r ON s.id = r.id
+<span class=\"keyword\">WHERE</span> r.id IS NULL;  <span class=\"comment\">-- Found 50M missing</span>
+
+<span class=\"comment\">-- Step 3: Check the load date</span>
+<span class=\"keyword\">SELECT</span> <span class=\"function\">MAX</span>(load_date) <span class=\"keyword\">FROM</span> revenue_table;  <span class=\"comment\">-- 2026-04-22 (yesterday!)</span></code></pre>
+                <p><strong>Root Cause:</strong> ETL job failed on April 23, but nobody noticed. Table had old data.</p>
+                <p><strong>Solution:</strong> (1) Reran failed job, (2) Added monitoring alert if load_date > 1 day old, (3) Added test to verify row count</p>
+                <p><strong>Prevention:</strong> Now alerts immediately if load fails, dashboard shows &quot;Data is X hours old&quot;</p>
+            </div>
+
+            <div class="example-box">
+                <h4>Q18: How do you design for scalability in data systems?</h4>
+                <p><strong>Answer:</strong> Design for 10x growth without redesign.</p>
+                <p><strong>Scalability Strategies:</strong></p>
+                <ul>
+                    <li><strong>Partitioning:</strong> Split large tables by date range. Table too big? Partition by year/month. Queries scan only needed partition.</li>
+                    <li><strong>Indexing Strategy:</strong> Index on frequently filtered columns, not everything (too many indexes slow writes)</li>
+                    <li><strong>Archive Old Data:</strong> Move 2-year-old records to archive table. Current table stays small, fast.</li>
+                    <li><strong>Incremental Loads:</strong> Don't reload entire table daily. Load only new/changed records (faster, uses less bandwidth)</li>
+                    <li><strong>Materialized Views:</strong> Pre-compute expensive aggregations, refresh hourly. Users query pre-computed results (instant).</li>
+                </ul>
+                <p><strong>Example:</strong> Sales table grows 1M rows daily. Without partitioning, queries scan all 365M rows (slow). Partition by date: queries scan only relevant month (fast).</p>
+            </div>
+
+            <div class="example-box">
+                <h4>Q19: Explain the CAP theorem and its relevance to data systems</h4>
+                <p><strong>Answer:</strong> CAP = Choose 2 of 3: <strong>C</strong>onsistency, <strong>A</strong>vailability, <strong>P</strong>artition tolerance.</p>
+                <ul>
+                    <li><strong>Consistency:</strong> All users see same data (no stale copies)</li>
+                    <li><strong>Availability:</strong> System always accessible (99.9% uptime)</li>
+                    <li><strong>Partition Tolerance:</strong> System works even if network splits (servers isolated)</li>
+                </ul>
+                <p><strong>Real Example:</strong> Your warehouse in AWS us-east crashes. Do you:</p>
+                <ul>
+                    <li><strong>Choose Consistency:</strong> Fail queries until fixed (unavailable, but consistent)</li>
+                    <li><strong>Choose Availability:</strong> Serve stale data from backup (available, but inconsistent)</li>
+                </ul>
+                <p><strong>DRE Decision:</strong> Business impact matters. For reports (OK stale for hour). For payments (need consistency). Design accordingly.</p>
+            </div>
+
+            <div class="example-box">
+                <h4>Q20: How do you handle late-arriving data?</h4>
+                <p><strong>Answer:</strong> Late data = records arriving after being processed. Example: Order placed April 22 but arrives in data April 25.</p>
+                <p><strong>Scenarios:</strong></p>
+                <ul>
+                    <li><strong>Minor Late Data (hours):</strong> Re-process yesterday's report with new data. Usually acceptable.</li>
+                    <li><strong>Major Late Data (days):</strong> Huge problem. Report already published with wrong numbers. Need correction.</li>
+                </ul>
+                <p><strong>Solutions:</strong></p>
+                <pre><code><span class=\"comment\">-- Track late arrivals</span>
+<span class=\"keyword\">SELECT</span>
+    order_date,
+    load_date,
+    <span class=\"function\">DATEDIFF</span>(DAY, order_date, load_date) days_late
+<span class=\"keyword\">FROM</span> orders
+<span class=\"keyword\">WHERE</span> load_date > order_date
+<span class=\"keyword\">ORDER BY</span> days_late DESC;
+
+<span class=\"comment\">-- Reprocess if late</span>
+<span class=\"keyword\">IF</span> MAX(days_late) > 1
+    <span class=\"keyword\">THEN</span> regenerate_reports();</code></pre>
+                <p><strong>Prevention:</strong> (1) Monitor for late data, (2) Reprocess reports if late data found, (3) Communicate delays to users</p>
+            </div>
+
+            <div class="example-box">
+                <h4>Q21: What's test data vs production data and how do you keep them separate?</h4>
+                <p><strong>Answer:</strong> Test (staging) = safe environment for testing. Production = live customer data.</p>
+                <p><strong>Why Separation Matters:</strong></p>
+                <ul>
+                    <li>Test bugs shouldn't affect real customers</li>
+                    <li>Can safely break things while testing</li>
+                    <li>Compliance: production data is sensitive, test data is anonymized</li>
+                </ul>
+                <p><strong>Best Practices:</strong></p>
+                <ul>
+                    <li><strong>Separate Databases:</strong> staging_db vs production_db</li>
+                    <li><strong>Mask Sensitive Data in Test:</strong> Replace real emails with test@test.com, anonymize names</li>
+                    <li><strong>Small Dataset:</strong> Test uses 1% of production data (faster testing)</li>
+                    <li><strong>Pre-deployment Tests:</strong> Run data quality checks in staging before deploying to production</li>
+                </ul>
+                <p><strong>DRE Responsibility:</strong> Ensure test and production are truly separate (no accidental production changes during testing!)</p>
+            </div>
+
+            <div class="example-box">
+                <h4>Q22: Explain data versioning and why it's important</h4>
+                <p><strong>Answer:</strong> Data versioning = keeping historical versions of data. Track what changed, when, by whom.</p>
+                <p><strong>Why Important:</strong></p>
+                <ul>
+                    <li><strong>Audit Trail:</strong> &quot;Customer email changed from john@x.com to john@y.com on April 1 by admin123&quot;</li>
+                    <li><strong>Rollback:</strong> If data corrupted, revert to yesterday's clean version</li>
+                    <li><strong>Compliance:</strong> Regulators require knowing: what data changed, when, why</li>
+                    <li><strong>Bug Investigation:</strong> Did this bug exist yesterday? Compare versions.</li>
+                </ul>
+                <p><strong>Implementation:</strong> Add audit columns: <code>created_at, updated_at, updated_by, change_reason</code>. Or use CDC (Change Data Capture) tools to track all changes.</p>
+            </div>
+
+            <div class="example-box">
+                <h4>Q23: What metrics do you track for a data warehouse?</h4>
+                <p><strong>Answer:</strong> DRE dashboards track health metrics:</p>
+                <ul>
+                    <li><strong>Freshness:</strong> When was data last updated? (target: <2 hours)</li>
+                    <li><strong>Completeness:</strong> % of records with all required fields (target: >95%)</li>
+                    <li><strong>Accuracy:</strong> % of records passing validation (target: >99%)</li>
+                    <li><strong>Performance:</strong> Report query time (target: <30 seconds)</li>
+                    <li><strong>Availability:</strong> System uptime % (target: 99.5%)</li>
+                    <li><strong>Latency:</strong> Time from source event to warehouse availability (target: <1 hour)</li>
+                    <li><strong>Volume:</strong> Row count per table (detect unexpected drops or spikes)</li>
+                </ul>
+                <p><strong>Alert if:</strong> Freshness >4 hours, Completeness <90%, Query time >60 seconds, Uptime <99%</p>
+            </div>
+
+            <div class="example-box">
+                <h4>Q24: How do you approach root cause analysis for a data incident?</h4>
+                <p><strong>Answer:</strong> Systematic 5-step approach:</p>
+                <ol>
+                    <li><strong>Detect Problem:</strong> Alert triggered (freshness stale, completeness low, query failed)</li>
+                    <li><strong>Isolate:</strong> Narrow down: which table? Which records? When did it start?</li>
+                    <li><strong>Find Root Cause:</strong> Query source → Check ETL logs → Check database resources (CPU/disk full?)</li>
+                    <li><strong>Implement Fix:</strong> Restart job, fix code, add index, scale database</li>
+                    <li><strong>Prevent Recurrence:</strong> Add monitoring/alert, update documentation, post-mortem with team</li>
+                </ol>
+                <p><strong>Example:</strong> Reports not loading (problem) → Warehouse query slow (isolated) → Table has 10B rows, no index on date column (root cause) → Add index (fix) → Add monitoring alert for slow queries (prevent)</p>
+            </div>
+
+            <div class="example-box">
+                <h4>Q25: What's the most complex data quality issue you've handled and how did you solve it?</h4>
+                <p><strong>Example Answer Structure:</strong></p>
+                <p><strong>Problem:</strong> Revenue dashboard showed numbers 30% higher than accounting system. Finance team questioned data integrity.</p>
+                <p><strong>Investigation:</strong></p>
+                <pre><code><span class=\"comment\">-- Compare totals</span>
+Dashboard: $10M revenue
+Accounting: $7.7M revenue
+Difference: $2.3M (30% overstatement!)
+
+<span class=\"comment\">-- Found the bug: Duplicates in load</span>
+<span class=\"keyword\">SELECT</span> order_id, <span class=\"function\">COUNT</span>(*) cnt
+<span class=\"keyword\">FROM</span> orders
+<span class=\"keyword\">GROUP BY</span> order_id
+<span class=\"keyword\">HAVING</span> <span class=\"function\">COUNT</span>(*) > 1
+<span class=\"keyword\">ORDER BY</span> cnt DESC;
+
+<span class=\"comment\">-- 30% of orders were duplicated (loaded twice)</span></code></pre>
+                <p><strong>Root Cause:</strong> ETL job retry logic: if load failed, retry without deduplicating. Retried jobs created duplicates.</p>
+                <p><strong>Solution:</strong> (1) Deduplicate existing data, (2) Fix ETL to check for duplicates before inserting, (3) Add daily duplicate check in monitoring</p>
+                <p><strong>Impact:</strong> Fixed revenue reporting, prevented finance errors, added guardrails to prevent recurrence</p>
+                <p><strong>Key Takeaway:</strong> Show systematic thinking, problem-solving, and prevention mindset.</p>
+            </div>
+
+            <div class="interview-tips">
+                <h4>🎯 Interview Strategy for Top 25 Questions:</h4>
+                <ul>
+                    <li><strong>Q1-Q8:</strong> Demonstrate SQL fundamentals (you already mastered these above)</li>
+                    <li><strong>Q9-Q16:</strong> Show understanding of data systems, pipelines, SLAs, monitoring</li>
+                    <li><strong>Q17-Q25:</strong> Prove you've handled real incidents, can architect solutions, think systematically</li>
+                    <li><strong>Throughout:</strong> Connect everything back to DATA QUALITY = your core responsibility as DRE</li>
+                    <li><strong>For All Answers:</strong> Use numbers (50% drop, 99.5% uptime, <2 hour SLA) to sound data-driven</li>
+                    <li><strong>Practice:</strong> Spend 5 minutes on each question, write concise answers, then refine</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Final Summary -->
+        <section>
+            <h2>📚 Quick Reference & Key Takeaways</h2>
+
+            <h3>Essential SQL Commands Cheat Sheet</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Command</th>
+                        <th>Purpose</th>
+                        <th>Example</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>SELECT</code></td>
+                        <td>Retrieve data</td>
+                        <td><code>SELECT id, name FROM users;</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>WHERE</code></td>
+                        <td>Filter rows</td>
+                        <td><code>WHERE salary > 50000;</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>GROUP BY</code></td>
+                        <td>Aggregate by groups</td>
+                        <td><code>GROUP BY department_id;</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>HAVING</code></td>
+                        <td>Filter groups</td>
+                        <td><code>HAVING COUNT(*) > 5;</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>ORDER BY</code></td>
+                        <td>Sort results</td>
+                        <td><code>ORDER BY salary DESC;</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>JOIN</code></td>
+                        <td>Combine tables</td>
+                        <td><code>INNER JOIN orders ON ...</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>LEFT JOIN</code></td>
+                        <td>Include unmatched left rows</td>
+                        <td><code>LEFT JOIN orders ON ...</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>WITH (CTE)</code></td>
+                        <td>Define temporary result</td>
+                        <td><code>WITH sales_avg AS (...)</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>DRE Core Concepts to Master</h3>
+            <div class="interview-tips">
+                <h4>🎯 Before Your Interview, Master These:</h4>
+                <ul>
+                    <li>✅ <strong>Data Quality</strong> - NULL checks, duplicates, validation</li>
+                    <li>✅ <strong>Joins</strong> - Know all types and when to use</li>
+                    <li>✅ <strong>Aggregations</strong> - GROUP BY, HAVING, COUNT, SUM</li>
+                    <li>✅ <strong>Window Functions</strong> - ROW_NUMBER, RANK, LAG/LEAD</li>
+                    <li>✅ <strong>Performance</strong> - Indexes, query optimization, execution plans</li>
+                    <li>✅ <strong>Transactions</strong> - ACID properties, BEGIN/COMMIT/ROLLBACK</li>
+                    <li>✅ <strong>CTEs</strong> - Readable complex queries</li>
+                    <li>✅ <strong>Troubleshooting</strong> - Find missing/incorrect data</li>
+                </ul>
+            </div>
+
+            <h3>Common Mistakes to Avoid</h3>
+            <div class="warning-box">
+                <ul>
+                    <li>❌ Using <code>SELECT *</code> instead of specific columns</li>
+                    <li>❌ Using functions in WHERE that disable indexes</li>
+                    <li>❌ Not filtering before JOIN (inefficient)</li>
+                    <li>❌ Assuming data is clean (always validate)</li>
+                    <li>❌ Not considering NULL values in calculations</li>
+                    <li>❌ Using IN instead of EXISTS for existence checks</li>
+                    <li>❌ Not creating indexes on frequently searched columns</li>
+                    <li>❌ Forgetting to use transactions for critical operations</li>
+                </ul>
+            </div>
+
+            <h3>Practice Scenarios</h3>
+            <div class="example-box">
+                <p><strong>Before your interview, practice:</strong></p>
+                <ol>
+                    <li>Write a query to find customers with no orders (LEFT JOIN + IS NULL)</li>
+                    <li>Calculate running total by month (window function)</li>
+                    <li>Identify duplicate emails (GROUP BY + HAVING)</li>
+                    <li>Top 3 products by region (PARTITION BY + RANK)</li>
+                    <li>Month-over-month growth (LAG function)</li>
+                    <li>Data quality report (multiple CTEs)</li>
+                    <li>Reconcile source vs target data (FULL OUTER JOIN)</li>
+                    <li>Find late-arriving data (date comparisons)</li>
+                </ol>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>🎓 DRE SQL Preparation Guide | Updated 2026 | Master SQL for Data Reliability Engineering</p>
+    </footer>
+
+    <div class="back-to-top" onclick="scrollToTop()">↑</div>
+
+    <script>
+        // Show back-to-top button when scrolling down
+        window.addEventListener('scroll', function() {
+            const button = document.querySelector('.back-to-top');
+            if (window.scrollY > 300) {
+                button.style.display = 'block';
+            } else {
+                button.style.display = 'none';
+            }
+        });
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Add smooth scrolling to navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
